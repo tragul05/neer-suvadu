@@ -38,7 +38,7 @@ ON THE DAY
   For a bigger crowd, move Firebase to its pay-as-you-go plan and set a budget alert.
 - Names are public. To remove a rude or fake entry: Firestore Database, Data, board,
   open the row, Delete document.
-- One tablet for many people: go to the last result screen, open "Back up, move or clear my data"
+- One tablet for many people: go to the last result screen, open "Clear this phone"
   and tap "Start fresh for another home".
 - Storage: each home takes well under 1 KB, so 100,000 homes fit easily in the free 1 GB.
 

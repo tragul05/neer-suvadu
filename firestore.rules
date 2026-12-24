@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Each phone holds a secret. No one can read secrets, and a row in the
+    // table changes only together with a write that proves the same secret.
+    function proved(id) {
+      return getAfter(/databases/$(db)/documents/keys/$(id)).data.t == request.time;
+    }
+    function text(v) { return v is string && v.size() >= 1 && v.size() <= 40; }
+    function goodRow(d) {
+      return d.keys().hasOnly(['name','vil','dist','lpcd','est','sav'])
+        && text(d.name) && text(d.vil) && text(d.dist)
+        && d.est is bool
+        && d.lpcd is int && d.lpcd >= 55 && d.lpcd <= 5000
+        && (!('sav' in d) || (d.sav is int && d.sav > 0 && d.sav <= 5000));
+    }
+
+    match /keys/{id} {
+      allow read, delete: if false;
+      allow create: if id.matches('^[a-z0-9]{24}$')
+        && request.resource.data.keys().hasOnly(['s','t'])
+        && request.resource.data.s is string && request.resource.data.s.size() == 32
+        && request.resource.data.t == request.time;
+      allow update: if request.resource.data.keys().hasOnly(['s','t'])
+        && request.resource.data.s == resource.data.s
+        && request.resource.data.t == request.time;
+    }
+
+    match /board/{id} {
+      allow read: if true;
+      allow create, update: if proved(id) && goodRow(request.resource.data);
+      allow delete: if proved(id);
+    }
+  }
+}

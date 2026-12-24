@@ -1,0 +1,52 @@
+NEER SUVADU: HOW TO LAUNCH FOR FREE
+You need a free GitHub account and a free Google account. Your users need neither.
+
+PART 1. TOP FIVE TABLE (Firebase, about 15 minutes)
+1. Open console.firebase.google.com and create a project. Google Analytics is not needed.
+2. Open Firestore Database and create a database. Choose Standard edition, production
+   mode, and a location in India (Mumbai is asia-south1).
+3. Open the Rules tab. Delete what is there, paste everything from firestore.rules,
+   and press Publish.
+4. Open Project settings, General, Your apps, and add a Web app. Skip hosting.
+5. From the code it shows, copy projectId and apiKey into config.js, between the quotes.
+   The apiKey is not a password. The rules protect the data.
+To launch without the table, leave config.js as it is. The table stays hidden.
+
+PART 2. PUT THE APP ONLINE (GitHub Pages, about 10 minutes)
+1. On github.com create a new PUBLIC repository, for example neer-suvadu.
+2. Choose "uploading an existing file" and drop in every file from this folder.
+3. Open Settings, Pages. Under Branch choose main and / (root), then Save.
+4. After a few minutes your link is https://YOURNAME.github.io/neer-suvadu/
+5. For your QR code, open https://YOURNAME.github.io/neer-suvadu/qr-poster.html
+   It makes the QR code for your own link. Print the A4 poster or download the code.
+   Scan it with two phones before you print many copies.
+
+PART 3. TEST BEFORE THE EVENT (do not skip)
+1. Phone A: finish an assessment and tick the top five box on the first page.
+   The result must be 55 litres or more and match the tank figures.
+2. Phone B: open the table. Phone A's name should appear (allow up to 15 minutes, or use a phone that has not opened the app).
+   If phone A keeps saying "It will be sent when you are online", check the rules
+   and the two values in config.js.
+3. Phone A: tap "Leave the top five". It should disappear from phone B after about 15 minutes.
+4. Phone A: switch on flight mode and reopen the link. The app should still open.
+5. Ask a Tamil teacher or editor to read every screen.
+
+ON THE DAY
+- Free limits per day: about 10,000 table entries and about 4,500 fresh loads of the top five
+  (each phone reuses its copy for 15 minutes).
+  Past that the table shows a message until the next day; everything else works.
+  For a bigger crowd, move Firebase to its pay-as-you-go plan and set a budget alert.
+- Names are public. To remove a rude or fake entry: Firestore Database, Data, board,
+  open the row, Delete document.
+- One tablet for many people: go to the last result screen, open "Back up, move or clear my data"
+  and tap "Start fresh for another home".
+- Storage: each home takes well under 1 KB, so 100,000 homes fit easily in the free 1 GB.
+
+ABOUT THE PLACE LIST (places.json)
+38 districts, 317 taluks and about 25,600 places. About 18,550 are villages from the
+Government of India's Local Government Directory (December 2026). The rest are towns,
+city areas and hamlets from India Post data. Many Tamil names were made by computer.
+Contains administrative data from the Local Government Directory (LGD), Ministry of
+Panchayati Raj, Government of India, used under the Government Open Data License -
+India (GODL-India), accessed via the data.gov.in open-data API. The data was modified.
+Keep this credit in the app. It is under "How this is calculated".

@@ -184,11 +184,11 @@ a.btn{display:flex;align-items:center;justify-content:center;text-align:center;t
 @media print{.deck{display:block;height:auto;overflow:visible}.pn{display:block;overflow:visible;break-inside:avoid}.lake,.foot{print-color-adjust:exact}}
 
 .two>span{display:block}.two>.e2{opacity:.86;font-size:.92em;margin-top:3px}.btn.two{line-height:1.3;text-align:center}.btn.two .e2{font-weight:500;opacity:1;margin-top:0}
-.lp{margin:18px 0 16px}.lp>.two{font-size:15px;margin-bottom:8px;line-height:1.35}.lp>div{display:inline-flex;border:1.5px solid #a9d6d8;border-radius:6px;overflow:hidden}.lp button{font:inherit;font-weight:600;min-width:112px;min-height:46px;padding:8px 18px;border:0;background:transparent;color:#fff;cursor:pointer}.lp button[aria-pressed=true]{background:#d9eeee;color:#0c3a45}.lp button:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+#lang:not([hidden]){display:inline-flex;border:1.5px solid #a9d6d8;border-radius:6px;overflow:hidden}header nav #lang button{font:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:40px;padding:6px 11px;margin:0;border:0;background:transparent;color:#fff;text-decoration:none;cursor:pointer}header nav #lang button[aria-pressed=true]{background:#d9eeee;color:#0c3a45}header nav #lang button:focus-visible{outline:3px solid #fff;outline-offset:-4px}.nw{color:#d9eeee!important;text-align:left;line-height:1.35}.nw span{display:block}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="#" id="home">நீர்ச்சுவடு<span>Neer Suvadu</span></a><nav><button id="svh" type="button" hidden>Save</button><button id="lang" type="button" lang="ta">தமிழ்</button></nav></div></header>
+<header><div class="wrap"><a href="#" id="home">நீர்ச்சுவடு<span>Neer Suvadu</span></a><nav><button id="svh" type="button" hidden>Save</button><span id="lang" role="group" aria-label="மொழி / Language" hidden><button type="button" data-l="1" lang="ta">தமிழ்</button><button type="button" data-l="0" lang="en">English</button></span></nav></div></header>
 <main id="app" tabindex="-1" style="outline:0"><section class="cover night"><div class="wrap"><div><h1 lang="ta">நீர்ச்சுவடு</h1><p class="en">Neer Suvadu</p><p class="as">Water Footprint Assessment</p></div></div></section></main>
 <div class="weave"></div>
 <footer><div class="wrap"><div><b>நீர்ச்சுவடு Neer Suvadu</b><span id="ft1">Water Footprint Assessment for Tamil Nadu</span></div><div><span id="ft2">Created by</span><b lang="en">Ragul Thiyagarajan</b></div></div></footer>
@@ -402,7 +402,7 @@ aut:["This place is recorded as a town or city.", "இந்த ஊர் நக
 auv:["This place is recorded as a village.", "இந்த ஊர் கிராமமாகப் பதிவாகியுள்ளது."],
 as:["Water Footprint Assessment","தண்ணீர் பயன்பாட்டு மதிப்பீடு"],ft:["Water Footprint Assessment for Tamil Nadu","தமிழ்நாட்டுக்கான தண்ணீர் பயன்பாட்டு மதிப்பீடு"],by:["Created by","உருவாக்கம்"],
 sub:["Every day leaves a trace of water. Answer a few questions about your home and discover your water footprint.", "ஒவ்வொரு நாளும் ஒரு நீர்ச்சுவட்டை விட்டுச் செல்கிறது. உங்கள் வீட்டைப் பற்றிய சில கேள்விகளுக்குப் பதில் சொல்லி, உங்கள் நீர்ச்சுவட்டைக் கண்டறியுங்கள்."],
-start:["Start the assessment","மதிப்பீட்டைத் தொடங்கவும்"],resume:["Continue my answers","என் பதில்களைத் தொடர்"],see:["See my result","என் முடிவைப் பார்"],
+start:["Start the assessment","மதிப்பீட்டைத் தொடங்கவும்"],anew:["Clear these answers and start again","இந்தப் பதில்களை அழித்துப் புதிதாகத் தொடங்கவும்"],resume:["Continue my answers","என் பதில்களைத் தொடர்"],see:["See my result","என் முடிவைப் பார்"],
 f1:["About 5 minutes","சுமார் 5 நிமிடம்"],f1b:["Five short steps that follow your day. No login.","உங்கள் நாளைப் பின்தொடரும் ஐந்து சிறிய படிகள். உள்நுழைவு தேவையில்லை."],
 f2:["For the whole family","குடும்பம் முழுவதற்கும்"],f2b:["Start with your own day. Each family member can add theirs later.","உங்கள் நாளிலிருந்து தொடங்குங்கள். குடும்பத்தினர் தங்கள் நாளைப் பிறகு சேர்க்கலாம்."],
 f3:["See your progress","உங்கள் முன்னேற்றம்"],f3b:["Take it once a month. Your first result and your last five are kept on this phone for comparison.", "மாதம் ஒரு முறை மதிப்பிடுங்கள். உங்கள் முதல் முடிவும் கடைசி ஐந்து முடிவுகளும் ஒப்பிட இந்தப் போனில் வைக்கப்படும்."],
@@ -550,23 +550,22 @@ addEventListener("hashchange",fromLink);
 /* ---------- views ---------- */
 function go(v){$("msg").textContent="";S.view=v;save();draw();scrollTo(0,0);app.focus({preventScroll:true})}
 function draw(){const h=document.documentElement;document.body.classList.toggle("rs",S.view=="res");h.lang=document.body.lang=S.lang?"ta":"en";
- $("lang").textContent=S.lang?"English":"தமிழ்";$("lang").lang=S.lang?"en":"ta";$("ft1").textContent=t("ft");$("ft2").textContent=t("by");
+ $("lang").hidden=S.view=="home";document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.l==S.lang)));$("ft1").textContent=t("ft");$("ft2").textContent=t("by");
  if(S.view=="ask"&&!S.draft)S.view="home";if(["res","tips","guide","mem","chk"].includes(S.view)&&!S.last&&S.view!="chk")S.view="home";if(S.view=="chk"&&!S.draft)S.view="home";if(S.view=="rst"&&!pendR)S.view=S.last?"res":"home";if(S.view=="mem"&&!S.md)S.view="res";
  ({home:vHome,ask:vAsk,res:vRes,tips:vTips,guide:vGuide,mem:vMem,chk:vChk,rst:vRst})[S.view]();
  $("svh").hidden=S.view!="res";$("svh").textContent=t("svh")}
 $("svh").onclick=()=>{const i=[...app.querySelectorAll(".pn")].findIndex(e=>e.id=="ps");if(i>=0&&fit){pn=i;fit()}};
-$("lang").onclick=()=>{S.lang=S.lang?0:1;save();draw()};
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(+b.dataset.l!=S.lang){S.lang=+b.dataset.l;save();draw()}});
 $("home").onclick=e=>{e.preventDefault();go("home")};
 const WEAVE='<div class="weave"></div>',btn=(id,k,alt)=>`<button type="button" class="btn ${alt?"alt":""}" id="${id}">${t(k)}</button>`;
 
 /* the start page shows both languages together */
 const bi=k=>`<span lang="ta">${T[k][1]}</span><span class="e2" lang="en">${T[k][0]}</span>`,bbtn=(id,k,alt)=>`<button type="button" class="btn two ${alt?"alt":""}" id="${id}">${bi(k)}</button>`;
-function vHome(){app.innerHTML=`<section class="cover night"><div class="wrap"><div><h1 lang="ta">நீர்ச்சுவடு</h1><p class="en" lang="en">Neer Suvadu</p><p class="as two">${bi("as")}</p><p class="two">${bi("sub")}</p><div class="lp" role="group" aria-label="கேள்விகளின் மொழி / Language of the questions"><span class="two"><span lang="ta">கேள்விகளின் மொழி</span><span class="e2" lang="en">Language of the questions</span></span><div><button type="button" id="lta" lang="ta" aria-pressed="${!!S.lang}">தமிழ்</button><button type="button" id="len" lang="en" aria-pressed="${!S.lang}">English</button></div></div><div class="row">
- ${S.last?bbtn("bsee","see"):""}${S.draft||ready()?bbtn("bst",S.draft?"resume":S.last?"again":"start",S.last):""}</div>${S.last&&S.last.m.length<S.last.h.n?`<p style="margin-top:14px">${btn("hadd","sv1",1)}</p>`:""}${S.last&&!S.draft&&!ready()?`<p class="small" style="margin-top:14px">${t("lock",{d:fd(S.last.d,30)})}</p>`:""}<p class="by">${t("by")} <b lang="en">Ragul Thiyagarajan</b></p></div>${hero()}</div></section>${WEAVE}
+function vHome(){app.innerHTML=`<section class="cover night"><div class="wrap"><div><h1 lang="ta">நீர்ச்சுவடு</h1><p class="en" lang="en">Neer Suvadu</p><p class="as two">${bi("as")}</p><p class="two">${bi("sub")}</p><div class="row">
+ ${S.last?bbtn("bsee","see"):""}${S.draft||ready()?(k=>`<button type="button" class="btn" id="bta" lang="ta">${T[k][1]}</button><button type="button" class="btn alt" id="bst" lang="en">${T[k][0]}</button>`)(S.draft?"resume":S.last?"again":"start"):""}</div>${S.draft&&!S.last?`<p class="two" style="margin-top:14px"><button type="button" class="lk nw" id="bnw">${bi("anew")}</button></p>`:""}${S.last&&S.last.m.length<S.last.h.n?`<p style="margin-top:14px">${btn("hadd","sv1",1)}</p>`:""}${S.last&&!S.draft&&!ready()?`<p class="small" style="margin-top:14px">${t("lock",{d:fd(S.last.d,30)})}</p>`:""}<p class="by">${t("by")} <b lang="en">Ragul Thiyagarajan</b></p></div>${hero()}</div></section>${WEAVE}
  <section style="padding-bottom:20px"><div class="wrap facts">${[1,2,3].map(i=>`<div><h3 class="two">${bi("f"+i)}</h3><p class="two">${bi("f"+i+"b")}</p></div>`).join("")}</div></section>${S.last?"":`<section style="padding:10px 0 36px"><div class="wrap">${backUI()}</div></section>`}<div id="board"></div>`;
- const lg=n=>()=>{S.lang=n;save();draw();$(n?"lta":"len").focus()};$("lta").onclick=lg(1);$("len").onclick=lg(0);
  if(!S.last)bindBack();if($("hadd")){$("hadd").textContent=t("hadd",{a:S.last.m.length,n:S.last.h.n});$("hadd").onclick=()=>addMember()}
- if(S.last)$("bsee").onclick=()=>go("res");if($("bst"))$("bst").onclick=()=>S.draft?go("ask"):begin("new");board()}
+ if(S.last)$("bsee").onclick=()=>go("res");if($("bst")){const st=n=>()=>{S.lang=n;S.draft?go("ask"):begin("new")};$("bta").onclick=st(1);$("bst").onclick=st(0)}if($("bnw"))$("bnw").onclick=()=>{S.draft=null;S.step=0;save();draw()};board()}
 function begin(m,step=0){const l=S.last;S.mode=m;S.draft=l?{...JSON.parse(JSON.stringify({h:l.h,m:l.m})),top:!!(S.share&&S.share.on)}:{h:cleanH({}),m:[cleanM({})],top:false};S.draft.h.ok=0;S.step=step;go("ask")}
 
 const idq=k=>"q-"+k;

@@ -13,17 +13,17 @@
 .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px}.bar button{min-height:46px;padding:8px 20px;border:1px solid #0f4753;border-radius:3px;background:#0f4753;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .sheet{width:min(100%,210mm);aspect-ratio:210/297;margin:0 auto 20px;background:#0c3a45;color:#fff;container-type:inline-size;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
 h1{font:600 11.5cqw/1.2 "Source Serif 4","Noto Serif Tamil",serif;margin:2.6cqw 0 0}.en{font:500 5cqw/1.2 "Source Serif 4",serif;margin:0}.as{color:#a9d6d8;font-size:3cqw;margin:.5cqw 0 0}
-.foot{display:block;height:24cqw!important;width:auto!important;margin:1.6cqw 0}
-.q{background:#fff;padding:3cqw;width:44cqw}.q svg{display:block;width:100%;height:auto}
-.call{font:600 4.1cqw/1.3 "Source Serif 4","Noto Serif Tamil",serif;margin:2cqw 0 .3cqw}.c2{font-size:3.4cqw;margin:0}.url a{color:#fff;font-weight:700}.q{display:block}.url{color:#a9d6d8;font-size:2.8cqw;margin:1.2cqw 0 0;overflow-wrap:anywhere;padding:0 6cqw}
-.by{margin:auto 0 2.4cqw;font-size:2.7cqw;color:#cfe3e4}.by b{color:#fff}.weave{width:100%;height:2.6cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M0 16L10 3l10 13z' fill='%23a14d2b'/%3E%3Cpath d='M6 16l4-5 4 5z' fill='%23a9d6d8'/%3E%3C/svg%3E") repeat-x;background-size:auto 100%}
+.foot{display:block;height:20cqw!important;width:auto!important;margin:1.6cqw 0}
+.q{background:#fff;padding:3cqw;width:42cqw}.q svg{display:block;width:100%;height:auto}
+.call{font:600 4.1cqw/1.3 "Source Serif 4","Noto Serif Tamil",serif;margin:2cqw 0 .3cqw}.c2{font-size:3.4cqw;margin:0}.q{display:block}.go{display:block;margin:2cqw 0 0;padding:1.5cqw 6cqw;background:#a14d2b;color:#fff;border-radius:.6cqw;text-decoration:none;line-height:1.3}.go b{display:block;font-size:3.6cqw}.go span{font-size:2.9cqw}.paper .go{display:none}.paper .foot{height:29cqw!important}.paper .q{width:49cqw}
+.by{margin:auto 0 2.4cqw;font-size:2.7cqw;color:#cfe3e4}.by b{color:#fff}.weave{flex:none;width:100%;height:2.6cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M0 16L10 3l10 13z' fill='%23a14d2b'/%3E%3Cpath d='M6 16l4-5 4 5z' fill='%23a9d6d8'/%3E%3C/svg%3E") repeat-x;background-size:auto 100%}
 #no{max-width:620px;margin:40px auto;padding:0 20px;font-size:18px}
 @page{size:A4;margin:0}@media print{.bar{display:none}body{background:none}.sheet{width:210mm;height:297mm;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style></head><body>
 <div id="no" hidden><p><b>The QR code appears here once the app is online.</b></p><p>Upload all the files to GitHub Pages first (see SETUP.txt). Then open your app's link with <b>qr-poster.html</b> added to the end.</p></div>
-<div id="yes" hidden><div class="bar"><button id="pr">Print poster or save as PDF</button><button id="dl">Download QR code only (PNG)</button></div>
+<div id="yes" hidden><div class="bar"><button id="pr">Save as PDF to share (with button)</button><button id="pp">Print on paper (QR only)</button><button id="dl">Download QR code only (PNG)</button></div>
 <div class="sheet"><h1>நீர்ச்சுவடு</h1><p class="en" lang="en">Neer Suvadu</p><p class="as">தண்ணீர் பயன்பாட்டு மதிப்பீடு<br>Water Footprint Assessment</p><div id="ft"></div><a class="q" id="q"></a>
-<p class="call">ஸ்கேன் செய்து உங்கள் நீர்ச்சுவட்டைக் கண்டறியுங்கள்</p><p class="c2" lang="en">Scan to discover your water footprint</p><p class="url"><a id="u"></a></p><p class="by" lang="en">Created by <b>Ragul Thiyagarajan</b></p><div class="weave"></div></div></div>
+<p class="call">ஸ்கேன் செய்து உங்கள் நீர்ச்சுவட்டைக் கண்டறியுங்கள்</p><p class="c2" lang="en">Scan to discover your water footprint</p><a class="go" id="u"><b>மதிப்பீட்டைத் தொடங்கவும்</b><span lang="en">Click here to start the assessment</span></a><p class="by" lang="en">Created by <b>Ragul Thiyagarajan</b></p><div class="weave"></div></div></div>
 <script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -2337,6 +2337,6 @@ const hero=()=>`<svg class="foot big" viewBox="-150 0 600 660" aria-hidden="true
 let url="";try{url=new URL("./",location.href.split(/[?#]/)[0]).href}catch(e){}const live=location.protocol=="https:"&&url.startsWith("https:"),$=i=>document.getElementById(i);
 $(live?"yes":"no").hidden=false;
 if(live){const q=qrcode(0,"M");q.addData(url);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
-$("q").innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR code"><path d="${d}" fill="#0c3a45"/></svg>`;$("ft").innerHTML=foot(300,1);$("u").textContent=url;$("u").href=$("q").href=url;
-$("pr").onclick=()=>print();$("dl").onclick=()=>{const s=24,c=document.createElement("canvas");c.width=c.height=(n+8)*s;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.width);x.fillStyle="#0c3a45";for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+4)*s,(r+4)*s,s,s);const a=document.createElement("a");a.download="neer-suvadu-qr.png";a.href=c.toDataURL("image/png");a.click()}}
+$("q").innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR code"><path d="${d}" fill="#0c3a45"/></svg>`;$("ft").innerHTML=foot(300,1);$("u").href=$("q").href=url;
+$("pr").onclick=()=>{document.body.className="";print()};$("pp").onclick=()=>{document.body.className="paper";print()};addEventListener("afterprint",()=>document.body.className="");$("dl").onclick=()=>{const s=24,c=document.createElement("canvas");c.width=c.height=(n+8)*s;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.width);x.fillStyle="#0c3a45";for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+4)*s,(r+4)*s,s,s);const a=document.createElement("a");a.download="neer-suvadu-qr.png";a.href=c.toDataURL("image/png");a.click()}}
 }</script></body></html>

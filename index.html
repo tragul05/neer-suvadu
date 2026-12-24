@@ -175,6 +175,8 @@ svg.pie{display:block;margin:8px auto;width:auto;height:clamp(118px,21vh,230px)}
 .board td span{display:block;font-size:13.5px;color:#cfe3e4;line-height:1.25}.board td{vertical-align:middle}.pn .check{margin:8px 0;font-size:15px;line-height:1.35}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.acts .btn{padding:8px 10px;line-height:1.25}
 .dk{display:flex;align-items:center;justify-content:space-between;height:56px;background:#fff;border-top:1px solid var(--line);padding:0 10px}.dk button{width:52px;height:46px;border:1px solid var(--deep);border-radius:3px;background:var(--deep);color:#fff;font-size:26px;line-height:1}.dk button:disabled{opacity:.25}.dk div{text-align:center;line-height:1.25;font-weight:700}.dt{display:flex;gap:6px;justify-content:center;margin-top:5px}.dt i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dt i.on{background:var(--red)}
+.who{display:flex;gap:14px;align-items:center;margin:20px 0 4px;padding:12px 16px;border-left:4px solid var(--red);background:var(--bg);line-height:1.4;font-size:16px}.who b{display:block;font-size:18px}.who svg{width:52px;height:36px;flex:none;fill:var(--red)}.who.all{border-color:var(--deep)}.who.all svg{fill:#8fb9bf}.who.all .m{fill:var(--deep);stroke:var(--bg);stroke-width:2}
+a.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}.acts #swa{grid-column:1/-1}.na td{color:var(--soft)}#hadd{line-height:1.3}
 @media screen{.rs>.weave,.rs>footer{display:none}}.cr{margin-top:16px!important;color:var(--soft)}
 .pn .in{overflow-wrap:break-word}.pn .n{flex:none;overflow-wrap:normal}.fam td:last-child{white-space:nowrap!important}[lang=ta] .pn th{font-size:13px}.dk div{min-width:0;flex:1;padding:0 8px}.dk #pt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}[lang=ta] .dk #pt{font-size:14.5px}
 @media(max-height:760px){.pn .in{padding:7px 20px}.pn h2{font-size:20px}.pn p{margin:4px 0 6px;font-size:15px;line-height:1.38}.pn .small{font-size:13px;line-height:1.32}.pn table{font-size:14px;margin:4px 0}.pn th,.pn td,.gt2 td{padding:3.5px 4px}.pn .lead{font-size:16.5px;line-height:1.42}.fams b{font-size:30px}.fams{margin:6px 0}.fams div{font-size:13.5px}.pots{margin:8px 0 6px;gap:4px}.pots svg{width:34px}.board td b{font-size:14.5px}.board td span{font-size:13px}.pn .check{font-size:14px;margin:4px 0}.pn .promise label{min-height:40px;font-size:14.5px;padding:3px 0}.lake{height:clamp(150px,29vh,260px);margin-top:5px;margin-bottom:5px}.fam .lk{min-height:30px}.pn .btn{min-height:42px;padding:5px 14px;font-size:15px}.acts{gap:7px;margin:6px 0}.pn details{padding:8px 0}.pn .cmp{margin-top:6px}.pn .cmp div{font-size:13px}.pn .scale{margin-top:24px}.pn .cmp b{font-size:19px;line-height:1.2}.pn .sample{font-size:13.5px}svg.pie{height:clamp(104px,19vh,200px)}}
@@ -182,7 +184,7 @@ svg.pie{display:block;margin:8px auto;width:auto;height:clamp(118px,21vh,230px)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="#" id="home">நீர்ச்சுவடு<span>Neer Suvadu</span></a><nav><button id="lang" type="button" lang="ta">தமிழ்</button></nav></div></header>
+<header><div class="wrap"><a href="#" id="home">நீர்ச்சுவடு<span>Neer Suvadu</span></a><nav><button id="svh" type="button" hidden>Save</button><button id="lang" type="button" lang="ta">தமிழ்</button></nav></div></header>
 <main id="app" tabindex="-1" style="outline:0"><section class="cover night"><div class="wrap"><div><h1 lang="ta">நீர்ச்சுவடு</h1><p class="en">Neer Suvadu</p><p class="as">Water Footprint Assessment</p></div></div></section></main>
 <div class="weave"></div>
 <footer><div class="wrap"><div><b>நீர்ச்சுவடு Neer Suvadu</b><span id="ft1">Water Footprint Assessment for Tamil Nadu</span></div><div><span id="ft2">Created by</span><b lang="en">Ragul Thiyagarajan</b></div></div></footer>
@@ -202,7 +204,7 @@ const STEPS=[
  {k:"dist",type:"place"},
  {k:"area",type:"opt",if:a=>!!a.vil&&!a.aa,q:["Is your home in a village or a town?","உங்கள் வீடு கிராமத்திலா நகரத்திலா?"],o:[["r",["Village","கிராமம்"]],["u",["Town or city","நகரம்"]]]},
  {k:"n",type:"num",min:1,max:30,st:1,q:["How many people live in your home?","உங்கள் வீட்டில் எத்தனை பேர் வசிக்கிறீர்கள்?"],u:["people","பேர்"],h:["Please include children and elders.","குழந்தைகளையும் பெரியவர்களையும் சேர்த்துக் கொள்ளுங்கள்."]}]},
-{t:["Your own day","உங்கள் ஒரு நாள்"],p:["Answer only for yourself. Family members can add their own day later.","உங்களுக்காக மட்டும் பதில் சொல்லுங்கள். குடும்பத்தினர் தங்கள் பதில்களைப் பிறகு சேர்க்கலாம்."],mem:1,q:[
+{t:["Your own day","உங்கள் ஒரு நாள்"],mem:1,q:[
  {k:"brush",type:"opt",q:["How do you use water when you brush your teeth?","பல் துலக்கும்போது தண்ணீரை எப்படிப் பயன்படுத்துகிறீர்கள்?"],o:[["t",HOW.t],["m",HOW.m]]},
  {k:"brt",type:"num",min:0,max:30,st:.5,if:a=>a.brush=="t",q:["Minutes the tap is open while you brush","பல் துலக்கும்போது குழாய் திறந்திருக்கும் நேரம்"],u:["minutes a day","நிமிடம், ஒரு நாளில்"],h:["Leave out the time when the tap is closed.","குழாய் மூடியிருக்கும் நேரத்தைச் சேர்க்க வேண்டாம்."]},
  {k:"brm",type:"num",min:0,max:20,st:1,if:a=>a.brush=="m",q:["Mugs of water you use to brush","பல் துலக்கப் பயன்படுத்தும் குவளைகள்"],u:["mugs a day","குவளை, ஒரு நாளில்"]},
@@ -217,7 +219,7 @@ const STEPS=[
  {k:"wst",type:"num",min:0,max:60,st:.5,if:a=>a.wash=="t",q:["Minutes the tap is open for this, over the whole day","இதற்காக ஒரு நாள் முழுவதும் குழாய் திறந்திருக்கும் நேரம்"],u:["minutes a day","நிமிடம், ஒரு நாளில்"]},
  {k:"wsm",type:"num",min:0,max:100,st:1,if:a=>a.wash=="m",q:["Mugs of water you use for this, over the whole day","இதற்காக ஒரு நாள் முழுவதும் பயன்படுத்தும் குவளைகள்"],u:["mugs a day","குவளை, ஒரு நாளில்"]},
  {...AER,hh:1,if:tapEarly}]},
-{t:["Kitchen","சமையலறை"],p:["From here, answer for the whole home.","இங்கிருந்து வீடு முழுவதற்கும் பதில் சொல்லுங்கள்."],q:[
+{t:["Kitchen","சமையலறை"],q:[
  {k:"dw",type:"opt",q:["Do you use an RO water purifier for drinking water?","குடிநீருக்கு RO சுத்திகரிப்பான் பயன்படுத்துகிறீர்களா?"],o:YN},
  {k:"rot",type:"opt",if:a=>a.dw=="y",q:["What type of RO purifier is it?","அது எந்த வகை RO?"],h:["Water-saving models say so on the box or the label, often as 40% recovery or more.","நீர் சேமிக்கும் வகையில் பெட்டியிலோ லேபிளிலோ அது குறிப்பிடப்பட்டிருக்கும், பெரும்பாலும் 40% அல்லது அதற்கு மேல்."],o:[["o",["Ordinary","சாதாரணம்"]],["s",["Water-saving","நீர் சேமிக்கும் வகை"]],["x",["Not sure","தெரியவில்லை"]]]},
  {k:"rok",type:"opt",if:a=>a.dw=="y",q:["Do you cook with RO water too?","சமையலுக்கும் RO நீரைப் பயன்படுத்துகிறீர்களா?"],o:YN},
@@ -229,7 +231,7 @@ const STEPS=[
  {k:"dbk",type:"num",min:0,max:30,st:.5,if:a=>a.dm=="b",q:["Buckets of water for dishes","பாத்திரம் கழுவ எத்தனை வாளி"],u:["buckets a day","வாளி, ஒரு நாளில்"]},
  {k:"dwl",type:"num",min:0,max:6,st:1,if:a=>a.dm=="w",q:["Dishwasher loads","டிஷ்வாஷர் ஓடும் முறை"],u:["loads a day","முறை, ஒரு நாளில்"]},
  {...AER,if:a=>a.dm=="t"&&!tapEarly(a)},{...BS,if:a=>a.dm=="b"&&!early(a)}]},
-{t:["Clothes, cleaning and outdoors","துணி, சுத்தம், வெளிவேலை"],p:["For the whole home, in a usual week.","வீடு முழுவதற்கும், வழக்கமான ஒரு வாரத்தில்."],q:[
+{t:["Clothes, cleaning and outdoors","துணி, சுத்தம், வெளிவேலை"],p:["Think of a usual week.","வழக்கமான ஒரு வாரத்தை நினைத்துக் கொள்ளுங்கள்."],q:[
  {k:"cm",type:"opt",q:["How are clothes washed at home?","வீட்டில் துணி எப்படித் துவைக்கப்படுகிறது?"],o:[["h",["By hand","கையால்"]],["m",["Washing machine","வாஷிங் மெஷின்"]],["b",["Both","இரண்டும்"]]]},
  {k:"wb",type:"num",min:0,max:150,st:1,if:a=>a.cm=="h"||a.cm=="b",q:["Buckets of water for washing by hand","கையால் துவைக்க எத்தனை வாளி"],u:["buckets a week","வாளி, ஒரு வாரத்தில்"]},
  {k:"wm",type:"opt",if:a=>a.cm=="m"||a.cm=="b",q:["Which washing machine?","எந்த வாஷிங் மெஷின்?"],o:[["s",["Semi-automatic","செமி ஆட்டோமேட்டிக்"]],["t",["Top load","டாப் லோட்"]],["f",["Front load","ஃப்ரண்ட் லோட்"]]]},
@@ -246,7 +248,7 @@ const STEPS=[
  {k:"oth",type:"opt",q:["Does your home use water for anything else?","வீட்டில் வேறு எதற்காவது தண்ணீர் பயன்படுகிறதா?"],h:["For example cattle, pets, a pool or a home business.","எடுத்துக்காட்டு: கால்நடை, செல்லப் பிராணி, குளம், வீட்டுத் தொழில்."],o:YN},
  {k:"otx",type:"text",max:60,if:a=>a.oth=="y",q:["What is it used for?","எதற்காகப் பயன்படுகிறது?"]},
  {k:"obk",type:"num",min:0,max:500,st:1,if:a=>a.oth=="y",q:["About how much water does it take?","அதற்குச் சுமார் எவ்வளவு தண்ணீர் தேவை?"],u:["buckets a week","வாளி, ஒரு வாரத்தில்"]}]},
-{t:["Water source and storage","நீர் ஆதாரமும் சேமிப்பும்"],p:["For the whole home. This also helps to double-check your answers.","வீடு முழுவதற்கும். உங்கள் பதில்களைச் சரிபார்க்கவும் இது உதவும்."],q:[
+{t:["Water source and storage","நீர் ஆதாரமும் சேமிப்பும்"],p:["This also helps to double-check your answers.","உங்கள் பதில்களைச் சரிபார்க்கவும் இது உதவும்."],q:[
  {k:"src",type:"multi",q:["Where does your water come from?","உங்கள் தண்ணீர் எங்கிருந்து வருகிறது?"],h:["Choose all that apply.","பொருந்தும் எல்லாவற்றையும் தேர்ந்தெடுங்கள்."],o:[["m",["Municipal or panchayat supply","நகராட்சி அல்லது ஊராட்சிக் குழாய்"]],["b",["Borewell, open well or handpump","ஆழ்துளைக் கிணறு, கிணறு அல்லது கைபம்பு"]],["t",["Tanker or water cans","டேங்கர் அல்லது கேன்"]],["r",["Rainwater we collect and store","நாங்கள் சேமிக்கும் மழைநீர்"]],["o",["Other","மற்றவை"]]]},
  {k:"ru",type:"multi",if:a=>a.src.includes("r"),q:["How do you use the rainwater you store?","சேமித்த மழைநீரை எதற்குப் பயன்படுத்துகிறீர்கள்?"],h:["Choose all that apply.","பொருந்தும் எல்லாவற்றையும் தேர்ந்தெடுங்கள்."],o:[["d",["Drinking and cooking","குடிக்க, சமைக்க"]],["b",["Bathing and washing","குளிக்க, துவைக்க"]],["c",["Toilet and cleaning","கழிப்பறை, சுத்தம்"]],["p",["Plants, garden and vehicles","செடி, தோட்டம், வாகனம்"]]]},
  {k:"rc",type:"num",min:50,max:200000,st:500,if:a=>a.src.includes("r"),q:["How much rainwater can you store?","எவ்வளவு மழைநீரைச் சேமிக்க முடியும்?"],u:["litres","லிட்டர்"],h:["The size of the tank or sump that holds it.","அதைச் சேமிக்கும் தொட்டியின் அளவு."]},
@@ -330,6 +332,37 @@ const GUIDE=[
 {k:"leak",t:["Water that simply escapes","வீணாக ஓடும் தண்ணீர்"],s:["dj"],r:[[["One dripping tap, one day","சொட்டும் ஒரு குழாய், ஒரு நாள்"],["30 drops a minute","நிமிடத்துக்கு 30 சொட்டு"],11],[["Tank spilling over","தொட்டி வழிதல்"],["10 minutes, our estimate","10 நிமிடம், எங்கள் மதிப்பீடு"],300],[["One dripping tap, one month","சொட்டும் ஒரு குழாய், ஒரு மாதம்"],["30 drops a minute","நிமிடத்துக்கு 30 சொட்டு"],330,1]]}];
 /* ---------- text: [English, Tamil] ---------- */
 const T={
+hadd:["Add family members ({a} of {n} added)", "குடும்பத்தினரைச் சேர் ({n} பேரில் {a} பேர்)"],
+add:["Add", "சேர்"],
+mno:["Member {i}: not added yet", "உறுப்பினர் {i}: இன்னும் சேர்க்கவில்லை"],
+rn:["Keep what is on this phone", "இந்தப் போனில் உள்ளதை வைத்திரு"],
+ry:["Use the saved result", "சேமித்த முடிவைப் பயன்படுத்து"],
+rq2:["On this phone now: {n}, latest {d}.", "இப்போது இந்தப் போனில்: {n}, கடைசியாக {d}."],
+rq1:["Saved result: {n}, latest {d}.", "சேமித்த முடிவு: {n}, கடைசியாக {d}."],
+rq:["Replace the result on this phone?", "இந்தப் போனில் உள்ள முடிவை மாற்றவா?"],
+rfl:["Choose the saved file", "சேமித்த கோப்பைத் தேர்ந்தெடு"],
+rb1:["Tap the link you sent yourself. Or paste it here, or choose the file you saved.", "உங்களுக்கு அனுப்பிய இணைப்பைத் தட்டுங்கள். அல்லது அதை இங்கே ஒட்டுங்கள், அல்லது சேமித்த கோப்பைத் தேர்ந்தெடுங்கள்."],
+rb:["Bring back a saved result", "சேமித்த முடிவை மீட்டெடு"],
+svd:["Last saved on {d}.", "கடைசியாகச் சேமித்தது: {d}."],
+smt:["My Neer Suvadu result (private, only for me). Tap this link from {d} for my next assessment, or any time to see my result:", "என் நீர்ச்சுவடு முடிவு (எனக்கு மட்டும்). அடுத்த மதிப்பீட்டுக்கு {d} முதல், அல்லது முடிவைப் பார்க்க எப்போது வேண்டுமானாலும், இந்த இணைப்பைத் தட்டுங்கள்:"],
+sfl:["Save as a file", "கோப்பாகச் சேமி"],
+scp:["Copy the link", "இணைப்பை நகலெடு"],
+swa:["Send to my WhatsApp", "என் வாட்ஸ்அப்புக்கு அனுப்பு"],
+sv4:["The link holds your answers. Send it only to yourself, and save again after each change.", "இந்த இணைப்பில் உங்கள் பதில்கள் உள்ளன. உங்களுக்கு மட்டும் அனுப்புங்கள். மாற்றம் செய்யும்போதெல்லாம் மீண்டும் சேமியுங்கள்."],
+sv3:["On an iPhone, please do this today. Safari can remove saved data after a week.", "ஐபோனில் இதை இன்றே செய்யுங்கள். ஒரு வாரத்துக்குப் பிறகு சஃபாரி சேமித்த தரவை நீக்கக்கூடும்."],
+sv2:["Your result is kept only on this phone. Send yourself a private link now, and it can bring everything back, even on another phone.", "உங்கள் முடிவு இந்தப் போனில் மட்டுமே உள்ளது. உங்களுக்கே ஒரு தனிப்பட்ட இணைப்பை இப்போது அனுப்புங்கள். வேறு போனிலும் அது எல்லாவற்றையும் மீட்டுத் தரும்."],
+sv1:["Save my result", "என் முடிவைச் சேமி"],
+svh:["Save", "சேமி"],
+keep:["Your first result always stays. The last five are kept beside it, and older ones are removed.", "உங்கள் முதல் முடிவு எப்போதும் இருக்கும். கடைசி ஐந்து முடிவுகள் அதனுடன் வைக்கப்படும், பழையவை நீக்கப்படும்."],
+lock:["Your next assessment opens on {d}. Until then, you can correct these answers or add family members.", "உங்கள் அடுத்த மதிப்பீடு {d} அன்று திறக்கும். அதுவரை இந்தப் பதில்களைத் திருத்தலாம் அல்லது குடும்பத்தினரைச் சேர்க்கலாம்."],
+b2:["Whole family", "முழுக் குடும்பம்"],
+b1:["One person", "ஒருவர்"],
+onemp:["Count only the water this person uses. Shared water is already counted.", "இவர் பயன்படுத்தும் தண்ணீரை மட்டும் சொல்லுங்கள். பொதுத் தண்ணீர் ஏற்கனவே கணக்கிடப்பட்டுள்ளது."],
+onem:["For one family member only", "ஒரு குடும்ப உறுப்பினருக்கு மட்டும்"],
+allp:["Count the water your home uses in common. The app shares it equally among everyone at home.", "வீட்டில் பொதுவாகப் பயன்படும் தண்ணீரைச் சொல்லுங்கள். செயலி அதை வீட்டில் உள்ள எல்லோருக்கும் சமமாகப் பகிரும்."],
+allf:["For the whole family together", "முழுக் குடும்பத்துக்கும் சேர்த்து"],
+onep:["Count only the water you use yourself. After your result, you can add each family member with their own answers.", "நீங்கள் பயன்படுத்தும் தண்ணீரை மட்டும் சொல்லுங்கள். முடிவுக்குப் பிறகு, ஒவ்வொரு குடும்ப உறுப்பினரையும் அவரவர் பதில்களுடன் சேர்க்கலாம்."],
+one:["For one person: you", "ஒருவருக்கு மட்டும்: நீங்கள்"],
 goesl:["Litres for one person a day", "ஒருவருக்கு ஒரு நாளில் லிட்டர்"],
 pgt:["Progress by use", "பயன்பாடு வாரியாக முன்னேற்றம்"],
 cons2:["Show my name, village, district and litres in the top five. I can leave at any time.", "என் பெயர், ஊர், மாவட்டம், லிட்டரை முதல் ஐந்தில் காட்டவும். பின்னர் விலகலாம்."],
@@ -368,7 +401,7 @@ sub:["Every day leaves a trace of water. Answer a few questions about your home 
 start:["Start the assessment","மதிப்பீட்டைத் தொடங்கு"],resume:["Continue my answers","என் பதில்களைத் தொடர்"],see:["See my result","என் முடிவைப் பார்"],
 f1:["About 5 minutes","சுமார் 5 நிமிடம்"],f1b:["Five short steps that follow your day. No login.","உங்கள் நாளைப் பின்தொடரும் ஐந்து சிறிய படிகள். உள்நுழைவு தேவையில்லை."],
 f2:["For the whole family","குடும்பம் முழுவதற்கும்"],f2b:["Start with your own day. Each family member can add theirs later.","உங்கள் நாளிலிருந்து தொடங்குங்கள். குடும்பத்தினர் தங்கள் நாளைப் பிறகு சேர்க்கலாம்."],
-f3:["See your progress","உங்கள் முன்னேற்றம்"],f3b:["Your answers stay on this phone. Your first result is kept, and every later one is compared with it.","உங்கள் பதில்கள் இந்தப் போனில் மட்டுமே இருக்கும். முதல் முடிவு வைக்கப்பட்டு, பிறகு வரும் ஒவ்வொன்றும் அதனுடன் ஒப்பிடப்படும்."],
+f3:["See your progress","உங்கள் முன்னேற்றம்"],f3b:["Take it once a month. Your first result and your last five are kept on this phone for comparison.", "மாதம் ஒரு முறை மதிப்பிடுங்கள். உங்கள் முதல் முடிவும் கடைசி ஐந்து முடிவுகளும் ஒப்பிட இந்தப் போனில் வைக்கப்படும்."],
 back:["Back","பின்"],next:["Next","அடுத்து"],finish:["See my result","முடிவைப் பார்"],step:["Step","படி"],savem:["Save","சேமி"],
 must:["Please answer this question.","இந்தக் கேள்விக்குப் பதில் சொல்லுங்கள்."],mustn:["Please answer the marked questions to go on.","தொடர, குறிக்கப்பட்ட கேள்விகளுக்குப் பதில் சொல்லுங்கள்."],
 badname:["Enter your full name, using letters only.","உங்கள் முழுப் பெயரை எழுத்துகளில் மட்டும் எழுதுங்கள்."],
@@ -405,20 +438,20 @@ prog:["Your progress","உங்கள் முன்னேற்றம்"],fi
 prog1:["This is your starting point. Come back from {d} and your new result will stand beside it.", "இது உங்கள் தொடக்கம். {d} முதல் திரும்பி வாருங்கள். புதிய முடிவு இதனருகில் தெரியும்."],
 better:["You use {x} litres less per person a day than at your first assessment. Keep going.","முதல் மதிப்பீட்டை விட ஒருவருக்கு ஒரு நாளில் {x} லிட்டர் குறைவாகப் பயன்படுத்துகிறீர்கள். இதைத் தொடருங்கள்."],worse:["You use {x} litres more per person a day than at your first assessment. One habit can turn this around.","முதல் மதிப்பீட்டை விட ஒருவருக்கு ஒரு நாளில் {x} லிட்டர் அதிகம். ஒரு பழக்கம் இதை மாற்றும்."],same:["Your use is the same as at your first assessment.","உங்கள் பயன்பாடு முதல் மதிப்பீட்டைப் போலவே உள்ளது."],
 top:["Top five water savers","தண்ணீர் சேமிப்பில் முதல் ஐந்து"],low:["Top five: lowest use", "முதல் ஐந்து: குறைந்த பயன்பாடு"],imp:["Top five: most improved", "முதல் ஐந்து: அதிக முன்னேற்றம்"],
-lowp:["Litres per person a day. Homes below 55 litres are not listed, so no one goes short to win.", "ஒருவருக்கு ஒரு நாளில் லிட்டர். 55-க்குக் கீழ் உள்ளவை சேர்க்கப்படாது. யாரும் தண்ணீரின்றி வெல்ல வேண்டாம்."],impp:["Litres saved per person a day, at least a week after the first assessment.", "முதல் மதிப்பீட்டுக்கு ஒரு வாரத்துக்குப் பிறகு, ஒருவருக்கு ஒரு நாளில் சேமித்த லிட்டர்."],impe:["This list fills as homes return for a second assessment.","வீடுகள் இரண்டாம் மதிப்பீட்டுக்குத் திரும்பும்போது இந்தப் பட்டியல் நிரம்பும்."],
+lowp:["Litres per person a day. Homes below 55 litres are not listed, so no one goes short to win.", "ஒருவருக்கு ஒரு நாளில் லிட்டர். 55-க்குக் கீழ் உள்ளவை சேர்க்கப்படாது. யாரும் தண்ணீரின்றி வெல்ல வேண்டாம்."],impp:["Litres saved per person a day since the first assessment.", "முதல் மதிப்பீட்டிலிருந்து ஒருவருக்கு ஒரு நாளில் சேமித்த லிட்டர்."],impe:["This list fills as homes return for a second assessment.","வீடுகள் இரண்டாம் மதிப்பீட்டுக்குத் திரும்பும்போது இந்தப் பட்டியல் நிரம்பும்."],
 star:["* Estimate: not every family member has answered.","* மதிப்பீடு: எல்லா உறுப்பினர்களும் பதிலளிக்கவில்லை."],
 rank:["Rank","இடம்"],name:["Name","பெயர்"],lp:["Litres","லிட்டர்"],sv:["Saved","சேமிப்பு"],
 sample:["Sample names, for preview only","மாதிரிப் பெயர்கள், முன்னோட்டத்துக்கு மட்டும்"],empty:["No one is listed yet. Your home could be the first.","இன்னும் யாரும் இல்லை. உங்கள் வீடு முதலாவதாக இருக்கலாம்."],load:["Loading the table…","பட்டியல் வருகிறது…"],off:["The table needs internet. Your own result still works without it.","இந்தப் பட்டியலுக்கு இணையம் தேவை. உங்கள் முடிவு இணையம் இல்லாமலும் வேலை செய்யும்."],retry:["Try again","மீண்டும் முயற்சி"],count:["{x} homes are taking part.","{x} வீடுகள் பங்கேற்கின்றன."],
 joinq:["You are not taking part in the top five.","நீங்கள் முதல் ஐந்தில் பங்கேற்கவில்லை."],joinb:["Take part","பங்கேற்கிறேன்"],joined:["Your home is taking part. The table updates with each new assessment.","உங்கள் வீடு பங்கேற்கிறது. ஒவ்வொரு மதிப்பீட்டுடனும் பட்டியல் புதுப்பிக்கப்படும்."],pend:["Saved on this phone. It will be sent when you are online.","இந்தப் போனில் சேமிக்கப்பட்டது. இணையம் வந்ததும் அனுப்பப்படும்."],notq:["Your home is not listed at the moment, because the result is below 55 litres or unconfirmed.","முடிவு 55 லிட்டருக்குக் கீழ் இருப்பதால் அல்லது உறுதிசெய்யப்படாததால் உங்கள் வீடு இப்போது பட்டியலில் இல்லை."],
 leave:["Leave the top five","முதல் ஐந்திலிருந்து விலகு"],left:["Your name is removed.","உங்கள் பெயர் நீக்கப்பட்டது."],leavef:["Not removed. Connect to the internet and try again.","நீக்கப்படவில்லை. இணையத்தை இணைத்து மீண்டும் முயலுங்கள்."],
-again:["Take it again","மீண்டும் மதிப்பிடு"],fix:["Correct these answers","இந்தப் பதில்களைத் திருத்து"],againn:["'Take it again' makes a new entry. 'Correct these answers' replaces this one.","'மீண்டும் மதிப்பிடு' புதிய பதிவை உருவாக்கும். 'திருத்து' இந்தப் பதிவை மாற்றும்."],tell:["Share with family","குடும்பத்துடன் பகிர்"],tellt:["My home's water footprint is {x} litres per person a day. What is yours?","என் வீட்டின் நீர்ச்சுவடு ஒருவருக்கு ஒரு நாளில் {x} லிட்டர். உங்களுடையது எவ்வளவு?"],print:["Print or save as PDF","அச்சிடு அல்லது PDF ஆகச் சேமி"],
+again:["Take it again","மீண்டும் மதிப்பிடு"],fix:["Correct these answers","இந்தப் பதில்களைத் திருத்து"],againn:["Your new assessment is ready. 'Correct these answers' changes only the latest one.", "புதிய மதிப்பீடு தயார். 'திருத்து' கடைசிப் பதிவை மட்டும் மாற்றும்."],tell:["Share with family","குடும்பத்துடன் பகிர்"],tellt:["My home's water footprint is {x} litres per person a day. What is yours?","என் வீட்டின் நீர்ச்சுவடு ஒருவருக்கு ஒரு நாளில் {x} லிட்டர். உங்களுடையது எவ்வளவு?"],print:["Print or save as PDF","அச்சிடு அல்லது PDF ஆகச் சேமி"],
 copied:["Copied. Paste it in a message.","நகலெடுக்கப்பட்டது. செய்தியில் ஒட்டுங்கள்."],nocopy:["Copying is blocked here. Select the text and copy it.","இங்கே நகலெடுக்க முடியவில்லை. எழுத்தைத் தேர்ந்து நகலெடுங்கள்."],
 nxt:["What you can do next","அடுத்து என்ன செய்யலாம்"],tipsb:["Water conservation tips","தண்ணீர் சேமிப்புக் குறிப்புகள்"],toRes:["Back to my result","என் முடிவுக்குத் திரும்பு"],
 prom:["Make one small promise","ஒரு சிறிய உறுதி எடுங்கள்"],promp:["Pick one habit for the next 30 days. The litres are worked out from your own answers, per person a day.","அடுத்த 30 நாட்களுக்கு ஒரு பழக்கத்தைத் தேர்ந்தெடுங்கள். லிட்டர் அளவு உங்கள் பதில்களிலிருந்து கணக்கிடப்பட்டது, ஒருவருக்கு ஒரு நாளில்."],promnone:["Your habits are already careful. Teach one of them to a neighbour this month.","உங்கள் பழக்கங்கள் ஏற்கனவே சிக்கனமானவை. இந்த மாதம் ஒன்றை அண்டை வீட்டாருக்குச் சொல்லிக் கொடுங்கள்."],promd:["Promise saved. Take the assessment again from {d}.","உறுதி சேமிக்கப்பட்டது. {d} முதல் மீண்டும் மதிப்பிடுங்கள்."],promr:["Last time you promised:","சென்ற முறை நீங்கள் எடுத்த உறுதி:"],
 chal:["Challenge yourself","உங்களுக்கு ஒரு சவால்"],chalp:["Take the assessment again in a month, after trying these habits, and see how much you have improved. Small changes add up. Every drop counts.","இந்தப் பழக்கங்களைப் பின்பற்றி ஒரு மாதத்தில் மீண்டும் மதிப்பிடுங்கள். எவ்வளவு முன்னேறியுள்ளீர்கள் என்று பாருங்கள். சிறிய மாற்றங்கள் பெரிய சேமிப்பாகும். ஒவ்வொரு துளியும் முக்கியம்."],
 g:["Know your water","தண்ணீரை அறிவோம்"],gn:["Water guide","நீர் வழிகாட்டி"],gp:["The same job can take very different amounts of water. These are the values used in your result, with their sources.","ஒரே வேலைக்கு ஆகும் தண்ணீர் பெரிதும் மாறுபடும். உங்கள் முடிவில் பயன்படுத்திய அளவுகளும் அவற்றின் ஆதாரங்களும் இவை."],ge:["Checked in December 2026. Actual flow changes with water pressure and the fitting you own.","டிசம்பர் 2026-ல் சரிபார்க்கப்பட்டது. உண்மையான அளவு நீரழுத்தத்தையும் உங்கள் குழாயையும் பொறுத்து மாறும்."],dl:["Download the guide (PDF)","வழிகாட்டியைப் பதிவிறக்கு (PDF)"],dlf:["The download did not start here. Use the launched app.","இங்கே பதிவிறக்கம் தொடங்கவில்லை. வெளியிட்ட செயலியைப் பயன்படுத்துங்கள்."],src:["Source","ஆதாரம்"],est1:["our own estimate","எங்கள் சொந்த மதிப்பீடு"],
 how:["How this is calculated","இது எப்படிக் கணக்கிடப்படுகிறது"],how1:["Your own use comes from your own answers. Water used in common is divided equally by the number of people at home. Together they make a person's footprint, and the home result is the average.","உங்கள் சொந்தப் பயன்பாடு உங்கள் பதில்களிலிருந்து கணக்கிடப்படுகிறது. பொதுப் பயன்பாடு வீட்டில் உள்ளவர்களுக்குச் சமமாகப் பகிரப்படுகிறது. இரண்டும் சேர்ந்தது ஒருவரின் நீர்ச்சுவடு. வீட்டின் முடிவு அதன் சராசரி."],how2:["Weekly uses are divided by 7 and monthly uses by 30. With an RO purifier, drinking water is counted as 3 litres for each family member. Food and purchases are not included. This is an estimate from your answers, not a meter reading.","வாரப் பயன்பாடு 7 ஆலும் மாதப் பயன்பாடு 30 ஆலும் வகுக்கப்படுகிறது. RO இருந்தால், குடிநீர் ஒவ்வொருவருக்கும் 3 லிட்டர் எனக் கணக்கிடப்படுகிறது. உணவும் பொருட்களும் சேர்க்கப்படவில்லை. இது உங்கள் பதில்களிலிருந்து ஒரு மதிப்பீடு, மீட்டர் அளவு அல்ல."],
-data:["Back up, move or clear my data","என் தரவைச் சேமி, மாற்று அல்லது அழி"],data1:["Your progress lives only in this browser. Copy this backup code and keep it. Paste it on another phone to continue there.","உங்கள் முன்னேற்றம் இந்த உலாவியில் மட்டுமே உள்ளது. இந்தக் குறியீட்டை நகலெடுத்து வையுங்கள். வேறு போனில் ஒட்டித் தொடரலாம்."],copy:["Copy backup code","குறியீட்டை நகலெடு"],rest:["Restore from pasted code","ஒட்டிய குறியீட்டிலிருந்து மீட்டெடு"],bad:["That code did not work. Paste the full backup code.","அந்தக் குறியீடு வேலை செய்யவில்லை. முழுக் குறியீட்டையும் ஒட்டுங்கள்."],restd:["Progress restored.","முன்னேற்றம் மீட்டெடுக்கப்பட்டது."],
+data:["Clear this phone", "இந்தப் போனை அழி"],rest:["Bring it back", "மீட்டெடு"],bad:["That did not work. Use the full link or the saved file.", "அது வேலை செய்யவில்லை. முழு இணைப்பையோ சேமித்த கோப்பையோ பயன்படுத்துங்கள்."],restd:["Your result is back.", "உங்கள் முடிவு மீட்டெடுக்கப்பட்டது."],
 wipe:["Start fresh for another home","வேறொரு வீட்டுக்குப் புதிதாகத் தொடங்கு"],wipe2:["Tap again to clear this phone's results","இந்தப் போனின் முடிவுகளை அழிக்க மீண்டும் தட்டுங்கள்"],wipen:["Clears this phone. A result already in the top five stays there. Leave the top five first if you want it gone.","இந்தப் போனில் உள்ளதை அழிக்கும். முதல் ஐந்தில் உள்ள முடிவு அப்படியே இருக்கும். வேண்டாம் என்றால் முதலில் விலகுங்கள்."],
 nostore:["This browser is not saving data. Your result will be lost when you close the page.","இந்த உலாவி தரவைச் சேமிக்கவில்லை. பக்கத்தை மூடினால் முடிவு அழிந்துவிடும்."]};
 const ZONES=[
@@ -439,7 +472,7 @@ const TIPS=[
 /* ---------- state ---------- */
 const $=i=>document.getElementById(i),app=$("app"),C=window.NEER_CONFIG||{},DEMO=!!window.NEER_DEMO,LIVE=!DEMO&&!!C.projectId;
 const KEY="neersuvadu2";let canStore=true,PL=null;
-let S={lang:0,base:null,prev:null,last:null,draft:null,step:0,mode:"new",prom:null,promOld:null,share:null,view:"home",md:null};
+let S={lang:0,base:null,hist:[],prev:null,last:null,draft:null,step:0,mode:"new",prom:null,promOld:null,share:null,view:"home",md:null,svd:null};
 const today=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 /* draft and saved answers are one flat object per person or home; anything unknown is dropped */
 const HQ=[...STEPS[0].q,...STEPS[1].q.filter(q=>q.hh),...STEPS[2].q,...STEPS[3].q,...STEPS[4].q];
@@ -451,8 +484,12 @@ function cleanH(o){if(!o||typeof o!="object")return null;const h={dist:str(o.dis
 function cleanM(o){const m={nm:str(o&&o.nm,30)};for(const q of PQ)m[q.k]=cleanV(q,o&&o[q.k]);return m}
 const cleanE=x=>{const h=x&&cleanH(x.h);return h&&Array.isArray(x.m)&&x.m.length&&h.n?{h,m:x.m.slice(0,30).map(cleanM),d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:today()}:null};
 function clean(o){const pk=x=>PROM.some(p=>p.k===x)?x:null,e={base:cleanE(o.base),prev:cleanE(o.prev),last:cleanE(o.last)};if(!e.base||!e.last)e.base=e.prev=e.last=null;
+ /* hist: the results after the first one, newest last, five at most */
+ e.hist=!e.base?[]:Array.isArray(o.hist)?o.hist.map(cleanE).filter(Boolean).slice(-5):e.prev?(same(e.prev,e.base)?[e.last]:[e.prev,e.last]):[];if(e.base)link(e);
  return {lang:o.lang?1:0,...e,draft:o.draft&&o.draft.h?{h:cleanH(o.draft.h),m:(Array.isArray(o.draft.m)?o.draft.m:[{}]).slice(0,30).map(cleanM),top:!!o.draft.top}:null,step:Math.min(4,Math.max(0,o.step|0)),mode:o.mode=="fix"?"fix":"new",prom:pk(o.prom),promOld:pk(o.promOld),
- share:o.share&&/^[a-z0-9]{24}$/.test(o.share.id)&&/^[a-z0-9]{32}$/.test(o.share.s)?{id:o.share.id,s:o.share.s,on:!!o.share.on,pend:!!o.share.pend}:null,view:["home","ask","res","tips","guide"].includes(o.view)?o.view:"home",md:null}}
+ share:o.share&&/^[a-z0-9]{24}$/.test(o.share.id)&&/^[a-z0-9]{32}$/.test(o.share.s)?{id:o.share.id,s:o.share.s,on:!!o.share.on,pend:!!o.share.pend}:null,view:["home","ask","res","tips","guide"].includes(o.view)?o.view:"home",md:null,svd:/^\d{4}-\d\d-\d\d$/.test(o.svd)?o.svd:null}}
+function link(s){const h=s.hist;s.last=h[h.length-1]||s.base;s.prev=h.length?h[h.length-2]||s.base:null}
+const same=(a,b)=>a&&b&&a.d==b.d&&JSON.stringify(a)==JSON.stringify(b);
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...clean(o)}}catch(e){canStore=false}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));canStore=true}catch(e){canStore=false}}
 const t=(k,v)=>{let s=(Array.isArray(k)?k:T[k])[S.lang];if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s};
@@ -460,7 +497,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),f0=x=>Mat
 const fd=(s,add=0)=>{const p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]+add).toLocaleDateString(S.lang?"ta-IN":"en-IN",{day:"numeric",month:"short",year:"numeric"})};
 const zone=x=>ZONES.findIndex(z=>x<z.to),diff=x=>x<0?`<span class="down">−${-x}</span>`:x>0?`<span class="up">+${x}</span>`:"0";
 let mt;function say(s){$("msg").textContent=s;clearTimeout(mt);mt=setTimeout(()=>$("msg").textContent="",4500)}
-const same=(a,b)=>a&&b&&a.d==b.d&&JSON.stringify(a)==JSON.stringify(b);
 
 /* ---------- the footprint: five drops and a sole filled with flowing water ---------- */
 const SOLE="M58 262C44 196 90 152 150 148C220 144 258 190 250 252C244 302 212 326 203 372C196 410 209 446 213 490C218 552 188 598 145 598C101 598 76 556 79 502C81 452 92 424 84 376C78 336 67 304 58 262Z";
@@ -488,20 +524,42 @@ const icon=k=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${IC[k]}</
 const rows=g=>{const m=Math.max(...g.r.map(q=>q[2]));return g.r.map(q=>`<div class="gr ${q[3]?"hi":""}"><div><span>${t(q[0])}<small>${t(q[1])}</small></span><span class="v">${q[2]} ${t("L")}</span></div><div class="b"><i style="width:${q[2]/m*100}%"></i></div></div>`).join("")};
 
 
+/* ---------- save and bring back ---------- */
+const dif=(a,b)=>{const o={};for(const k in a)if(!b||a[k]!==b[k])o[k]=a[k];return o},slim=o=>{const r={};for(const k in o)if(o[k]!==null&&o[k]!=="")r[k]=o[k];return r};
+function pack(){const B=S.base,en=e=>({d:e.d,h:dif(e.h,B.h),m:e.m.map((p,i)=>dif(p,B.m[i]))}),o={v:1,b:{d:B.d,h:slim(B.h),m:B.m.map(slim)},t:S.hist.map(en),p:S.prom,q:S.promOld,s:S.share};
+ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unpack(c){try{c=String(c).trim();const i=c.lastIndexOf("#r=");if(i>=0)c=c.slice(i+3).split(/\s/)[0];const o=JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g,"+").replace(/_/g,"/")))));let x=o;
+ if(o.v==1){const b={d:o.b.d,h:cleanH(o.b.h),m:o.b.m.map(cleanM)},h=(o.t||[]).map(e=>({d:e.d,h:{...b.h,...e.h},m:e.m.map((p,i)=>({...(b.m[i]||{}),...p}))}));x={base:b,hist:h,last:h[h.length-1]||b,prom:o.p,promOld:o.q,share:o.s}}
+ const n=clean(x);return n.last?n:null}catch(e){return null}}
+const here=()=>/^https?:$/.test(location.protocol)&&!DEMO?location.href.split("#")[0]:"",saveLink=()=>here()?here()+"#r="+pack():pack(),saveText=()=>t("smt",{d:fd(S.last.d,30)})+"\n"+saveLink(),saved=()=>{S.svd=today();save();const e=$("svd");if(e)e.textContent=t("svd",{d:fd(S.svd)})};
+let pendR=null;
+function takeBack(n,ask){if(!n){say(t("bad"));return}const f=e=>JSON.stringify([e.base,e.hist]);if(ask&&S.last&&f(n)!=f(S)){pendR=n;return go("rst")}
+ S={...S,...n,lang:S.lang,draft:null,step:0,md:null,svd:today()};pendR=null;pn=0;played=false;go("res");say(t("restd"))}
+function vRst(){const n=pendR,l=(k,e)=>`<p>${esc(t(k,{n:e.last.h.name,d:fd(e.last.d)}))}</p>`;app.innerHTML=`<section class="night ah"><div class="wrap narrow"><h1>${t("rq")}</h1></div></section>${WEAVE}<section class="tint"><div class="wrap narrow">${l("rq1",n)}${l("rq2",S)}<div class="row" style="margin-top:18px">${btn("ry","ry")}${btn("rn","rn",1)}</div></div></section>`;$("ry").onclick=()=>takeBack(n);$("rn").onclick=()=>{pendR=null;go("res")}}
+const backUI=()=>`<details id="rbd"><summary>${t("rb")}</summary><p>${t("rb1")}</p><textarea id="bcode" aria-label="${t("rb")}" spellcheck="false"></textarea><div class="row">${btn("brs","rest")}${btn("bfl","rfl",1)}<input type="file" id="ffl" accept=".txt,text/plain" hidden></div></details>`;
+function bindBack(){$("brs").onclick=()=>takeBack(unpack($("bcode").value),1);$("bfl").onclick=()=>$("ffl").click();$("ffl").onchange=async e=>{const f=e.target.files[0];if(f&&f.size<2e5)takeBack(unpack(await f.text()),1);else say(t("bad"))}}
+async function saveFile(){const txt=saveText(),f="neer-suvadu-my-result.txt";if(DEMO){try{const d=await window.claude.use("downloads");if(!d)throw 0;await d.save({filename:f,data:new Blob([txt],{type:"text/plain"})});saved()}catch(e){say(t("dlf"))}return}
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.href=u;a.download=f;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);saved()}
+function fromLink(){if(!location.hash.startsWith("#r="))return;const n=unpack(location.hash);try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}takeBack(n,1)}
+addEventListener("hashchange",fromLink);
+
 /* ---------- views ---------- */
 function go(v){$("msg").textContent="";S.view=v;save();draw();scrollTo(0,0);app.focus({preventScroll:true})}
 function draw(){const h=document.documentElement;document.body.classList.toggle("rs",S.view=="res");h.lang=document.body.lang=S.lang?"ta":"en";
  $("lang").textContent=S.lang?"English":"தமிழ்";$("lang").lang=S.lang?"en":"ta";$("ft1").textContent=t("ft");$("ft2").textContent=t("by");
- if(S.view=="ask"&&!S.draft)S.view="home";if(["res","tips","guide","mem","chk"].includes(S.view)&&!S.last&&S.view!="chk")S.view="home";if(S.view=="chk"&&!S.draft)S.view="home";if(S.view=="mem"&&!S.md)S.view="res";
- ({home:vHome,ask:vAsk,res:vRes,tips:vTips,guide:vGuide,mem:vMem,chk:vChk})[S.view]()}
+ if(S.view=="ask"&&!S.draft)S.view="home";if(["res","tips","guide","mem","chk"].includes(S.view)&&!S.last&&S.view!="chk")S.view="home";if(S.view=="chk"&&!S.draft)S.view="home";if(S.view=="rst"&&!pendR)S.view=S.last?"res":"home";if(S.view=="mem"&&!S.md)S.view="res";
+ ({home:vHome,ask:vAsk,res:vRes,tips:vTips,guide:vGuide,mem:vMem,chk:vChk,rst:vRst})[S.view]();
+ $("svh").hidden=S.view!="res";$("svh").textContent=t("svh")}
+$("svh").onclick=()=>{const i=[...app.querySelectorAll(".pn")].findIndex(e=>e.id=="ps");if(i>=0&&fit){pn=i;fit()}};
 $("lang").onclick=()=>{S.lang=S.lang?0:1;save();draw()};
 $("home").onclick=e=>{e.preventDefault();go("home")};
 const WEAVE='<div class="weave"></div>',btn=(id,k,alt)=>`<button type="button" class="btn ${alt?"alt":""}" id="${id}">${t(k)}</button>`;
 
 function vHome(){app.innerHTML=`<section class="cover night"><div class="wrap"><div><h1 lang="ta">நீர்ச்சுவடு</h1><p class="en" lang="en">Neer Suvadu</p><p class="as">${t("as")}</p><p>${t("sub")}</p><div class="row">
- ${S.last?btn("bsee","see"):""}${btn("bst",S.draft?"resume":S.last?"again":"start",S.last)}</div><p class="by">${t("by")} <b lang="en">Ragul Thiyagarajan</b></p></div>${hero()}</div></section>${WEAVE}
- <section><div class="wrap facts">${[1,2,3].map(i=>`<div><h3>${t("f"+i)}</h3><p>${t("f"+i+"b")}</p></div>`).join("")}</div></section><div id="board"></div>`;
- if(S.last)$("bsee").onclick=()=>go("res");$("bst").onclick=()=>S.draft?go("ask"):begin("new");board()}
+ ${S.last?btn("bsee","see"):""}${S.draft||ready()?btn("bst",S.draft?"resume":S.last?"again":"start",S.last):""}</div>${S.last&&S.last.m.length<S.last.h.n?`<p style="margin-top:14px">${btn("hadd","sv1",1)}</p>`:""}${S.last&&!S.draft&&!ready()?`<p class="small" style="margin-top:14px">${t("lock",{d:fd(S.last.d,30)})}</p>`:""}<p class="by">${t("by")} <b lang="en">Ragul Thiyagarajan</b></p></div>${hero()}</div></section>${WEAVE}
+ <section style="padding-bottom:20px"><div class="wrap facts">${[1,2,3].map(i=>`<div><h3>${t("f"+i)}</h3><p>${t("f"+i+"b")}</p></div>`).join("")}</div></section>${S.last?"":`<section style="padding:10px 0 36px"><div class="wrap">${backUI()}</div></section>`}<div id="board"></div>`;
+ if(!S.last)bindBack();if($("hadd")){$("hadd").textContent=t("hadd",{a:S.last.m.length,n:S.last.h.n});$("hadd").onclick=()=>addMember()}
+ if(S.last)$("bsee").onclick=()=>go("res");if($("bst"))$("bst").onclick=()=>S.draft?go("ask"):begin("new");board()}
 function begin(m,step=0){const l=S.last;S.mode=m;S.draft=l?{...JSON.parse(JSON.stringify({h:l.h,m:l.m})),top:!!(S.share&&S.share.on)}:{h:cleanH({}),m:[cleanM({})],top:false};S.draft.h.ok=0;S.step=step;go("ask")}
 
 const idq=k=>"q-"+k;
@@ -551,10 +609,11 @@ function bindPlace(a){const ok=()=>$("w-dist")&&$("w-dist").classList.remove("ba
  combo("vil",()=>a.vil,q=>{const A=find(inT,q),B0=find(rest,q),B=B0.slice(0,q?300:60);return `<div class="vs">${(A.length?`<p>${t("vint")}</p>${A.map(opt).join("")}`:"")+(B.length?`<p>${t("vind")}</p>${B.map(opt).join("")}${B0.length>B.length?`<p>${t("vmore")}</p>`:""}`:"")||none()}</div><div role="option" class="vo new" data-new="1">${t("vno")}</div>`},
   o=>{if(o.dataset.new){clr();a.vty=1;return re("q-vil")}a.vil=o.dataset.v;const f=o.dataset.f;/* c: in the village directory but also a post office town, so filled in and shown */ a.aa=f=="r"||f=="u"?1:0;a.area=f=="c"?"r":f=="?"?null:f;save();ok();vAsk()})}
 
+const who=(k,p)=>`<div class="who ${k=="allf"?"all":""}"><svg viewBox="0 0 48 32" aria-hidden="true">${k=="allf"?'<circle cx="11" cy="10" r="5"/><path d="M2 30q0-12 9-12t9 12z"/><circle cx="37" cy="10" r="5"/><path d="M28 30q0-12 9-12t9 12z"/><circle class="m" cx="24" cy="8" r="6"/><path class="m" d="M13 31q0-14 11-14t11 14z"/>':'<circle cx="24" cy="8" r="6"/><path d="M13 31q0-14 11-14t11 14z"/>'}</svg><div><b>${t(k)}</b>${t(p)}</div></div>`;
 function bar(l,n){return `<div class="bar"><div class="wrap"><div>${n}</div><div class="row" style="flex-wrap:nowrap">${btn("bk",l[0],1)}${btn("nx",l[1])}</div></div></div>`}
 function vAsk(){const s=STEPS[S.step],d=S.draft,a=both(d.h,d.m[0]);
  app.innerHTML=`<section class="night ah"><div class="wrap narrow"><ol class="steps" aria-label="${t("step")} ${S.step+1} / 5">${STEPS.map((_,i)=>`<li class="${i<=S.step?"on":""}"></li>`).join("")}</ol><h1>${t(s.t)}</h1><p class="small">${s.p?t(s.p)+" ":""}${S.last?t("prefill"):""}</p></div></section>
- <section style="padding:0"><div class="wrap narrow"><div class="panel">${s.q.filter(q=>!q.if||q.if(a)).map(q=>field(q,a)).join("")}${S.step==0?`<label class="check"><input type="checkbox" id="top" ${d.top?"checked":""}><span>${t("consent")}</span></label>`:""}</div></div></section>${bar(["back",S.step==4?"finish":"next"],`<span>${t("step")}</span><strong>${S.step+1} / 5</strong>`)}`;
+ <section style="padding:0"><div class="wrap narrow"><div class="panel">${S.step?who(S.step==1?"one":"allf",S.step==1?"onep":"allp"):""}${s.q.filter(q=>!q.if||q.if(a)).map(q=>field(q,a)).join("")}${S.step==0?`<label class="check"><input type="checkbox" id="top" ${d.top?"checked":""}><span>${t("consent")}</span></label>`:""}</div></div></section>${bar(["back",S.step==4?"finish":"next"],`<span>${t("step")} ${S.step+1} / 5</span>${S.step?`<strong>${t(S.step==1?"b1":"b2")}</strong>`:""}`)}`;
  bind(s.q,a,vAsk);if(S.step==0){bindPlace(d.h);$("top").onchange=e=>{d.top=e.target.checked;save()}}
  $("bk").onclick=()=>{if(S.step){S.step--;go("ask")}else go(S.last?"res":"home")};
  $("nx").onclick=()=>{const m=missing(s.q,a);if(m.length)return mark(m);if(S.step<4){S.step++;return go("ask")}
@@ -563,15 +622,19 @@ function vAsk(){const s=STEPS[S.step],d=S.draft,a=both(d.h,d.m[0]);
 function vChk(){const d=S.draft,c=check({h:d.h,m:d.m});if(!c)return go("ask");const mx=Math.max(c.sup,c.use),row=(k,v,h)=>`<div class="gr ${h?"hi":""}"><div><span>${t(k)}</span><span class="v">${f0(v)} ${t("L")}</span></div><div class="b"><i style="width:${v/mx*100}%"></i></div></div>`;
  app.innerHTML=`<section class="night ah"><div class="wrap narrow"><h1>${t("chk")}</h1></div></section>${WEAVE}<section class="tint"><div class="wrap narrow"><p class="small">${t("unitd")}</p>${row("ck1",c.sup,c.st=="more")}${row("ck2",c.use,c.st=="less")}<p style="margin-top:20px">${t(c.st=="more"?"ckm":"ckl")}</p><div class="row">${btn("ca","cka")}${btn("ct","ckt",1)}</div><p class="small" style="margin:30px 0 8px">${t("ckn")}</p>${btn("cc","ckc",1)}</div></section>`;
  $("ca").onclick=()=>{S.step=1;go("ask")};$("ct").onclick=()=>{S.step=4;go("ask")};$("cc").onclick=()=>{d.h.ok=1;finish()}}
-function record(e,mode){if(mode=="fix"&&S.last){e.d=S.last.d;if(!S.prev)S.base=e;S.last=e}else if(!S.base){S.base=S.last=e;S.prev=null}else{S.prev=S.last;S.last=e;S.promOld=S.prom;S.prom=null}if(S.prom&&saving(PROM.find(p=>p.k==S.prom),e)<=0)S.prom=null}
+function record(e,mode){if(mode=="fix"&&S.last){e.d=S.last.d;if(S.hist.length)S.hist[S.hist.length-1]=e;else S.base=e}else if(!S.base){S.base=e;S.hist=[]}else{S.hist.push(e);if(S.hist.length>5)S.hist.shift();S.promOld=S.prom;S.prom=null}link(S);
+ if(S.prom&&saving(PROM.find(p=>p.k==S.prom),e)<=0)S.prom=null}
+/* a fresh assessment opens 30 days after the latest one */
+const dayNo=d=>{const p=d.split("-").map(Number);return Date.UTC(p[0],p[1]-1,p[2])/864e5},ready=()=>!S.last||dayNo(today())-dayNo(S.last.d)>=30;
 function finish(){const d=S.draft;d.h.name=d.h.name.trim().replace(/\s+/g," ");d.h.vil=d.h.vil.trim();record({h:d.h,m:d.m,d:today()},S.mode);
- const top=d.top;S.draft=null;S.step=0;if(top)join();else if(S.share&&S.share.on)leave(true);push();pn=0;played=false;go("res")}
+ const top=d.top;S.draft=null;S.step=0;if(top)join();else if(S.share&&S.share.on)leave(true);push();if(window.chrome&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});pn=0;played=false;go("res")}
 
 /* ---------- family members ---------- */
+function addMember(){const e=S.last;S.md={i:e.m.length,p:cleanM({}),bs:e.h.bs===null,aer:e.h.aer===null};pn=1;go("mem")}
 function vMem(){const e=S.last,p=S.md.p,a=both(e.h,p),r=()=>vMem();
- app.innerHTML=`<section class="night ah"><div class="wrap narrow"><h1>${t("mday")}</h1><p class="small">${t("mdp")}</p></div></section><section style="padding:0"><div class="wrap narrow"><div class="panel">
+ app.innerHTML=`<section class="night ah"><div class="wrap narrow"><h1>${t("mday")}</h1></div></section><section style="padding:0"><div class="wrap narrow"><div class="panel">${who("onem","onemp")}
  ${S.md.i==0?"":`<div class="q" id="w-nm"><label for="q-nm">${t("mname")}</label><p class="small">${t("mnh")}</p><input type="text" id="q-nm" data-k="nm" maxlength="30" value="${esc(p.nm)}"><p class="err">${t("must")}</p></div>`}${PQ.filter(q=>!q.if||q.if(a)).map(q=>field(q,a)).join("")}
- ${needs(a).map(q=>field(q,a)).join("")}</div></div></section>${bar(["cancel","savem"],"")}`;
+ ${needs(a).map(q=>field(q,a)).join("")}</div></div></section>${bar(["cancel","savem"],`<strong>${t("b1")}</strong>`)}`;
  bind([...PQ,AER,BS],a,r);$("bk").onclick=()=>{S.md=null;go("res")};
  $("nx").onclick=()=>{const m=missing([...PQ,...needs(a)],a);if(S.md.i&&p.nm.trim().length<2)m.unshift("nm");if(m.length)return mark(m);p.nm=p.nm.trim();const n=JSON.parse(JSON.stringify(e));n.m[S.md.i]=p;S.md=null;record(n,"fix");if(S.share&&S.share.on){S.share.pend=true;push()}go("res")}}
 /* a member may use a bucket or tap that nobody else at home does */
@@ -581,9 +644,9 @@ const needs=a=>[a.bathm=="b"&&(S.md.bs||a.bs===null)?BS:0,tapEarly(a)&&(S.md.aer
 const catOf=(r,ks)=>ks.reduce((s,k)=>s+r.c[k],0),pc=(v,tot)=>f0(v/(tot||1)*100);
 function pie(r){let a=-Math.PI/2;const R=140,tot=r.t||1,ps=PIE.map((p,i)=>({n:p[2],v:catOf(r,p[1]),c:PC[i]})).filter(p=>p.v>0),pt2=(q,l)=>[(150+q*Math.cos(l)).toFixed(2),(150+q*Math.sin(l)).toFixed(2)];
  return `<svg class="pie" viewBox="0 0 300 300" role="img" aria-label="${ps.map(p=>t(p.n)+" "+pc(p.v,tot)+"%").join(", ")}">${ps.map(p=>{const f=p.v/tot,b=a+f*2*Math.PI,m=(a+b)/2,q=pt2(R*.68,m),s=ps.length==1?`<circle cx="150" cy="150" r="${R}" fill="${p.c}"/>`:`<path d="M150 150L${pt2(R,a)}A${R} ${R} 0 ${f>.5?1:0} 1 ${pt2(R,b)}Z" fill="${p.c}" stroke="#fff" stroke-width="3"/>`;a=b;return s+(f>=.07?`<text x="${q[0]}" y="${+q[1]+9}" text-anchor="middle" fill="#fff" font-weight="700" font-size="25">${f0(f*100)}%</text>`:"")}).join("")}</svg>`}
-function bars(L){const v=L.map(l=>lp(l[1])),mx=Math.max(150,...v)*1.14,H=170,W=360,y=q=>H-q/mx*(H-12),sl=(W-60)/3;
- return `<svg class="bars" viewBox="0 0 ${W} ${H+40}" role="img" aria-label="${L.map((l,i)=>t(l[0])+" "+v[i]).join(", ")}">${[55,135].map(q=>`<line x1="0" x2="${W-30}" y1="${y(q)}" y2="${y(q)}" stroke="#a14d2b" stroke-dasharray="4 4"/><text x="${W-26}" y="${y(q)+5}" fill="#1a2a32" font-size="13">${q}</text>`).join("")}
- ${L.map((l,i)=>{const cx=12+sl*i+sl/2,yy=y(v[i]);return `<path d="M${cx-24} ${H}V${yy}h48V${H}z" fill="${l[2]}"/><rect x="${cx-20}" y="${yy-22}" width="40" height="19" fill="#fff"/><text x="${cx}" y="${yy-7}" text-anchor="middle" font-weight="700" font-size="16" fill="#1a2a32">${v[i]}</text><text x="${cx}" y="${H+17}" text-anchor="middle" font-weight="700" font-size="14" fill="#1a2a32">${t(l[0])}</text><text x="${cx}" y="${H+34}" text-anchor="middle" font-size="12.5" fill="#54656e">${fd(l[1].d)}</text>`}).join("")}<line x1="0" x2="${W-30}" y1="${H}" y2="${H}" stroke="#1a2a32" stroke-width="1.5"/></svg>`}
+function bars(L){const v=L.map(l=>lp(l[1])),mx=Math.max(150,...v)*1.14,H=170,W=360,k=Math.max(3,L.length),y=q=>H-q/mx*(H-12),sl=(W-34)/k,w=Math.min(24,sl*.36),n=L.length-1,mon=d=>{const p=d.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString(S.lang?"ta-IN":"en-IN",{month:"short"})};
+ return `<svg class="bars" viewBox="0 0 ${W} ${H+40}" role="img" aria-label="${L.map((l,i)=>fd(l[1].d)+": "+v[i]).join(", ")}">${[55,135].map(q=>`<line x1="0" x2="${W-30}" y1="${y(q)}" y2="${y(q)}" stroke="#a14d2b" stroke-dasharray="4 4"/><text x="${W-26}" y="${y(q)+5}" fill="#1a2a32" font-size="13">${q}</text>`).join("")}
+ ${L.map((l,i)=>{const cx=2+sl*i+sl/2,yy=y(v[i]),c=i==n?"#0f4753":i?"#5f93a4":"#a9c3cc";return `<path d="M${cx-w} ${H}V${yy}h${2*w}V${H}z" fill="${c}"/><rect x="${cx-17}" y="${yy-21}" width="34" height="18" fill="#fff"/><text x="${cx}" y="${yy-7}" text-anchor="middle" font-weight="700" font-size="15" fill="#1a2a32">${v[i]}</text><text x="${cx}" y="${H+17}" text-anchor="middle" font-weight="700" font-size="13.500" fill="#1a2a32">${l[0]?t(l[0]):mon(l[1].d)}</text><text x="${cx}" y="${H+33}" text-anchor="middle" font-size="12" fill="#54656e">${l[0]?mon(l[1].d)+" ":""}${l[1].d.slice(0,4)}</text>`}).join("")}<line x1="0" x2="${W-30}" y1="${H}" y2="${H}" stroke="#1a2a32" stroke-width="1.5"/></svg>`}
 
 /* the lake: full at 55 litres or less, nearly dry at 200 */
 const lakeLv=x=>Math.max(.06,Math.min(1,(200-x)/145));
@@ -597,34 +660,32 @@ function lake(l,mark){const Y=q=>(1-q)*84,op=(a,b)=>`opacity:${life(l,a,b)}" dat
  ${mark!=null?`<path d="M30 ${136+Y(mark)}H370" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4"/>`:""}</g>${mark!=null?`<text x="352" y="${131+Y(mark)}" text-anchor="end" font-size="13" font-weight="700" fill="#fff" stroke="#0c3a45" stroke-width="3" paint-order="stroke">${t("lk1")}</text>`:""}
  <g class="lf" style="${op(.25,.45)}" stroke="#0f4753" stroke-width="2" fill="none"><path d="M40 146v-22M46 148q0-16 5-26M34 146q0-12-5-20M362 148v-24M368 146q0-14 5-22M356 148q0-12-5-18"/></g>
  <g class="lf" style="${op(.35,.55)}"><path d="M76 142c-9-1-12-8-6-12 5-3 9-2 9-9 0-5 0-8 4-8 3 0 4 1 5 3l6 1.500-6 1c1 7 0 11-3 14 2 6-3 10-9 9.500z" fill="#fff"/><path d="M75 141v12M79 141v12" stroke="#1a2a32" stroke-width="1.4"/></g>${palm(28,130,.95)}${palm(376,130,1.05)}${palm(344,126,.7)}</svg>`}
-const potRow=n=>{const m=Math.min(10,n);return `<div class="pots" aria-hidden="true">${Array.from({length:m},()=>`<svg viewBox="0 0 44 48"><path d="M12 4h20q3 0 0 4l-3 2q0 3 5 7 7 5 7 14 0 14-19 14T3 31q0-9 7-14 5-4 5-7l-3-2q-3-4 0-4z" fill="#a9d6d8"/><path d="M6 27q16 7 32 0" fill="none" stroke="#0c3a45" stroke-width="1.800"/></svg>`).join("")}${n>m?`<b>+${n-m}</b>`:""}</div>`};
 
 let pn=0,played=false;
-function vRes(){const e=S.last,h=e.h,r=calc(e),x=Math.round(r.t),z=zone(x),b=lp(S.base),two=!!S.prev,three=two&&!same(S.prev,S.base),c=check(e),full=r.ans>=r.n,over=x-100,HT=r.t*r.n;
+function vRes(){const e=S.last,h=e.h,r=calc(e),x=Math.round(r.t),z=zone(x),b=lp(S.base),two=!!S.prev,three=two&&!same(S.prev,S.base),c=check(e),full=r.ans>=r.n,HT=r.t*r.n;
  const L=[["first",S.base,two?"#a9c3cc":"#0f4753"]];if(three)L.push(["prev",S.prev,"#5f93a4"]);if(two)L.push(["now",e,"#0f4753"]);
  const R=L.map(l=>calc(l[1])),fh=q=>Math.round(Math.max(96,Math.min(210,innerHeight*.2))*Math.sqrt(Math.max(q,8)/Math.max(135,x)));
  const row=(n,g)=>{const v=R.map(g).map(Math.round),l=v[v.length-1];return `<tr><td>${n}</td>${v.map((q,i)=>`<td>${i==v.length-1?`<b>${f0(q)}</b>`:f0(q)}</td>`).join("")}${two?`<td>${diff(l-v[0])}</td>`:""}</tr>`};
  const pr=PROM.map(p=>({p,v:saving(p,e)})).filter(o=>o.v>0).sort((m,n)=>n.v-m.v).slice(0,3),rainY=h.src.includes("r")?num(h.rc)*num(h.rf):0;
- const gap=Math.abs(over)*r.n,ppl=Math.floor(gap/55),pots=Math.max(1,Math.round(gap/15)),g=PIE.map((p,i)=>({n:p[2],k:p[1],c:PC[i],v:catOf(r,p[1])})).filter(q=>q.v>.05).sort((m,n)=>n.v-m.v);
+ const g=PIE.map((p,i)=>({n:p[2],k:p[1],c:PC[i],v:catOf(r,p[1])})).filter(q=>q.v>.05).sort((m,n)=>n.v-m.v);
  const P=[
  ["p1","night",`<div class="top"><span class="n">${x}</span><div><b>${t("perhead")}</b><h1>${t(ZONES[z].h)}</h1></div></div>
   <div class="cmp">${[[55,"cv",0,h.area=="r"],[135,"cc",0,h.area=="u"],[x,"cy",1]].map(q=>`<div>${foot(fh(q[0]),q[2])}<b>${q[0]} ${t("L")}</b><span>${t(q[1])}${q[3]?`<em>${t("yours")}</em>`:""}</span></div>`).join("")}</div>
   <div class="scale"><div class="tr"><div class="pin" style="left:${Math.min(86,Math.max(14,x/2))}%">${t("you")}: ${x}</div>${[55,45,35,65].map((w,i)=>`<i style="width:${w/2}%;background:${ZONES[i].c}"></i>`).join("")}</div><div class="lb">${ZONES.map((o,i)=>`<span style="width:${[27.5,22.5,17.5,32.5][i]}%" class="${i==z?"me":""}">${t(o.s)}</span>`).join("")}</div></div><p class="small">${t("cmp")}</p>`],
  ["p2","tint",`<h2>${t("fam")}</h2><div class="fams"><div><b>${f0(HT)}</b>${t("ft2")}</div><div><b>${x}</b>${t("ft3")}</div></div>
-  <table class="fam"><thead><tr><th>${t("mb")}</th><th>${t("ou")}</th><th>${t("cs")}</th><th>${t("fp")}</th><th></th></tr></thead><tbody>${r.mem.map((o,i)=>`<tr><td>${esc(i?e.m[i].nm:h.name)}</td><td>${f0(o)}</td><td>${f0(r.com)}</td><td><b>${f0(o+r.com)}</b></td><td class="noprint"><button class="lk" data-e="${i}">${t("edit")}</button>${i?`<button class="lk" data-x="${i}" aria-label="${t("rem")}">✕</button>`:""}</td></tr>`).join("")}</tbody></table>
-  <p class="small">${t("famp")} ${t(full?"estall":"est",{a:r.ans,n:r.n})}</p>${full?"":btn("am","addm")}`],
+  <table class="fam"><thead><tr><th>${t("mb")}</th><th>${t("ou")}</th><th>${t("cs")}</th><th>${t("fp")}</th><th></th></tr></thead><tbody>${r.mem.map((o,i)=>`<tr><td>${esc(i?e.m[i].nm:h.name)}</td><td>${f0(o)}</td><td>${f0(r.com)}</td><td><b>${f0(o+r.com)}</b></td><td class="noprint"><button class="lk" data-e="${i}">${t("edit")}</button>${i?`<button class="lk" data-x="${i}" aria-label="${t("rem")}">✕</button>`:""}</td></tr>`).join("")}${full||r.n>5?"":Array.from({length:r.n-r.ans},(_,i)=>`<tr class="na"><td colspan="4">${t("mno",{i:r.ans+i+1})}</td><td class="noprint">${i?"":`<button class="lk am">${t("add")}</button>`}</td></tr>`).join("")}</tbody></table>
+  <p class="small">${t("famp")} ${t(full?"estall":"est",{a:r.ans,n:r.n})}</p>${full?"":`<button type="button" class="btn am">${t("addm")}</button>`}`],
  ["p3","",`<h2>${t("goes")}</h2>${pie(r)}<table class="gt2"><thead><tr><th>${t("act")}</th><th>${t("ppn")}</th><th>${t("hh")}</th></tr></thead><tbody>${g.map(q=>`<tr><td><i style="background:${q.c}"></i>${t(q.n)}</td><td>${f0(q.v)}</td><td>${f0(q.v*r.n)}</td></tr>`).join("")}</tbody><tfoot><tr><td>${t("totl")}</td><td>${x}</td><td>${f0(HT)}</td></tr></tfoot></table>${c?`<p class="${c.st=="ok"?"small":"warn"}">${t(c.st=="ok"?"cok":"unc",{s:f0(c.sup),u:f0(c.use)})}</p>`:""}`],
  ["p4","night lkp",`<h2>${t("lk")}</h2><p id="lkt">${t(two?x<b?"lkup":x>b?"lkdn":"lksm":"lk0",{x:Math.abs(b-x)})}</p>${lake(lakeLv(x),two&&x!=b?lakeLv(b):null)}${z&&pr.length?`<div class="promise"><p><b>${t("lkp")}</b></p>${pr.map(o=>`<label class="${S.prom==o.p.k?"sel":""}"><input type="radio" name="prom" id="pm-${o.p.k}" value="${o.p.k}" data-v="${o.v}" ${S.prom==o.p.k?"checked":""}><span>${t(o.p.n)}</span><em>−${o.v} ${t("L")}</em></label>`).join("")}</div>`:`<p>${t(z?"promnone":"need")}</p>`}`],
- ["p5","night sh",z==0?`<h2>${t("s0")}</h2><p class="lead">${t("need")}</p>`:`<h2>${t(over>0?"s1":"s2")}</h2>${potRow(pots)}<p class="lead">${t(over>0?"s1a":"s2a",{x:f0(gap),p:pots})}${ppl?" "+t(over>0?ppl>1?"s1b":"s1c":ppl>1?"s2b":"s2c",{m:f0(ppl)}):""}</p>
-  ${rainY?`<p class="ln">${t("rain",{d:f0(rainY/(HT||1))})}</p>`:h.src.includes("t")?`<p class="ln">${t("srct")}</p>`:h.src.includes("b")?`<p class="ln">${t("srcb")}</p>`:""}<p class="ln">${t("coll")}</p>`],
- ["p6","tint",`<h2>${t("prog")}</h2><p>${!two?t("prog1",{d:fd(e.d,30)}):x<b?t("better",{x:b-x}):x>b?t("worse",{x:x-b}):t("same")}${two&&S.promOld?` <b>${t("promr")}</b> ${t(PROM.find(p=>p.k==S.promOld).n)}`:""}</p>${bars(L)}<p class="small">${t("dash")}</p>`],
+ ["p6","tint",`<h2>${t("prog")}</h2><p>${!two?t("prog1",{d:fd(e.d,30)}):x<b?t("better",{x:b-x}):x>b?t("worse",{x:x-b}):t("same")}${two&&S.promOld?` <b>${t("promr")}</b> ${t(PROM.find(p=>p.k==S.promOld).n)}`:""}</p>${bars([["first",S.base],...S.hist.map((q,i)=>[i==S.hist.length-1?"now":"",q])])}<p class="small">${t("dash")} ${t("keep")}</p>`],
  ...(two?[["p6b","tint",`<h2>${t("pgt")}</h2><p class="small">${t("goesl")}</p><table class="pg"><thead><tr><th>${t("act")}</th>${L.map(l=>`<th>${t(l[0])}</th>`).join("")}<th>${t("chgd")}</th></tr></thead><tbody>${PIE.filter(p=>R.some(q=>catOf(q,p[1])>.05)).map(p=>row(t(p[2]),q=>catOf(q,p[1]))).join("")}</tbody><tfoot>${row(t("totl"),q=>q.t)}</tfoot></table>`]]:[]),
  ...(LIVE||DEMO?[["p7","night",`<h2>${t("low")}</h2><div data-top="low"></div><div id="part" class="noprint"></div>`],["p8","night",`<h2>${t("imp")}</h2><div data-top="imp"></div>`]]:[]),
- ["p9","",`<h2>${t("nxt")}</h2><div class="acts noprint">${btn("og","gn")}${btn("tp","tipsb")}${btn("ag","again",1)}${btn("fx","fix",1)}${btn("tl","tell",1)}${DEMO?"":btn("pr","print",1)}</div><p class="small">${t("againn")}</p>
-  <details><summary>${t("every")}</summary><table><thead><tr><th>${t("act")}</th><th>${t("ppn")}</th><th>${t("hh")}</th></tr></thead><tbody>${Object.keys(ACT).filter(k=>r.c[k]>.05).map(k=>`<tr><td>${k=="other"&&h.otx?esc(h.otx):t(ACT[k])}</td><td>${f0(r.c[k])}</td><td>${f0(r.c[k]*r.n)}</td></tr>`).join("")}</tbody></table></details>
+ ["ps","tint",`<h2>${t("sv1")}</h2><p>${t("sv2")}</p><p><b>${t("sv3")}</b></p><div class="acts noprint"><a class="btn" id="swa" target="_blank" rel="noopener">${t("swa")}</a>${btn("scp","scp",1)}${btn("sfl","sfl",1)}</div><p class="small">${t("sv4")} <b id="svd">${S.svd?t("svd",{d:fd(S.svd)}):""}</b></p>${backUI()}`],
+ ["p9","",`<h2>${t("nxt")}</h2><div class="acts noprint">${btn("og","gn")}${btn("tp","tipsb")}${ready()?btn("ag","again",1):""}${btn("fx","fix",1)}${btn("tl","tell",1)}${DEMO?"":btn("pr","print",1)}</div><p class="small">${ready()?t("againn"):t("lock",{d:fd(e.d,30)})}</p>
+  <details><summary>${t("every")}</summary><table><thead><tr><th>${t("act")}</th><th>${t("ppn")}</th><th>${t("hh")}</th></tr></thead><tbody>${Object.keys(ACT).filter(k=>r.c[k]>.05).map(k=>`<tr><td>${k=="other"&&h.otx?esc(h.otx):t(ACT[k])}</td><td>${f0(r.c[k])}</td><td>${f0(r.c[k]*r.n)}</td></tr>`).join("")}</tbody></table>${rainY?`<p>${t("rain",{d:f0(rainY/(HT||1))})}</p>`:""}</details>
   <details><summary>${t("how")}</summary><p>${t("how1")}</p><p>${t("how2")}</p><p>${t("norm")}</p><p>${t("colls")}</p><p class="small">${t("lgd")}</p></details>
-  <details><summary>${t("data")}</summary><p>${t("data1")}</p><textarea id="bcode" aria-label="${t("copy")}" spellcheck="false"></textarea><div class="row">${btn("bcp","copy",1)}${btn("brs","rest",1)}</div><p style="margin-top:22px" class="small">${t("wipen")}</p>${btn("bwp","wipe",1)}</details><p class="cr">${t("by")} <b lang="en">Ragul Thiyagarajan</b></p>`]];
- const nm=["n1","fam","goes","lk","n5","prog",...(two?["pgt"]:[]),...(LIVE||DEMO?["low","imp"]:[]),"nxt"];pn=Math.min(pn,P.length-1);
+  <details><summary>${t("data")}</summary><p class="small">${t("wipen")}</p>${btn("bwp","wipe",1)}</details><p class="cr">${t("by")} <b lang="en">Ragul Thiyagarajan</b></p>`]];
+ const nm=["n1","fam","goes","lk","prog",...(two?["pgt"]:[]),...(LIVE||DEMO?["low","imp"]:[]),"sv1","nxt"];pn=Math.min(pn,P.length-1);
  app.innerHTML=`<div class="deck" id="deck">${P.map(p=>`<section class="pn ${p[1]}" id="${p[0]}"><div class="in">${p[2]}</div></section>`).join("")}</div>
  <nav class="dk noprint"><button type="button" id="pv" aria-label="${t("back")}">‹</button><div aria-live="polite"><span id="pt"></span><div class="dt">${P.map(()=>"<i></i>").join("")}</div></div><button type="button" id="nv" aria-label="${t("next")}">›</button></nav>${canStore?"":`<div class="wrap"><p style="padding-top:18px"><b>${t("nostore")}</b></p></div>`}`;
  const dk=$("deck"),ps=[...dk.children];
@@ -632,16 +693,14 @@ function vRes(){const e=S.last,h=e.h,r=calc(e),x=Math.round(r.t),z=zone(x),b=lp(
  const to=(i,sm)=>{pn=Math.max(0,Math.min(ps.length-1,i));mark();dk.scrollTo({left:pn*dk.clientWidth,behavior:sm&&!matchMedia("(prefers-reduced-motion:reduce)").matches?"smooth":"instant"})};
  let st;dk.onscroll=()=>{clearTimeout(st);st=setTimeout(()=>{if(!document.contains(dk))return;const i=Math.round(dk.scrollLeft/dk.clientWidth);if(i!=pn){pn=i;mark()}},90)};
  $("pv").onclick=()=>to(pn-1,1);$("nv").onclick=()=>to(pn+1,1);fit=()=>to(pn);to(pn);
- if($("am"))$("am").onclick=()=>{S.md={i:e.m.length,p:cleanM({}),bs:h.bs===null,aer:h.aer===null};go("mem")};
+ app.querySelectorAll(".am").forEach(q=>q.onclick=addMember);
  app.querySelectorAll("[data-e]").forEach(q=>q.onclick=()=>{const i=+q.dataset.e;S.md={i,p:JSON.parse(JSON.stringify(e.m[i])),bs:h.bs===null,aer:h.aer===null};go("mem")});
  app.querySelectorAll("[data-x]").forEach(q=>q.onclick=()=>{if(!q.dataset.arm){q.dataset.arm=1;q.textContent=t("rem")+"?";return}const n=JSON.parse(JSON.stringify(e));n.m.splice(+q.dataset.x,1);record(n,"fix");if(S.share&&S.share.on){S.share.pend=true;push()}save();vRes()});
  app.querySelectorAll("input[name=prom]").forEach(i=>i.onchange=()=>{S.prom=i.value;save();app.querySelectorAll(".promise label").forEach(l=>l.classList.toggle("sel",l.contains(i)));const l=lakeLv(x-i.dataset.v);$("lvl").style.transform=`translateY(${(1-l)*84}px)`;app.querySelectorAll(".lf").forEach(q=>q.style.opacity=life(l,...q.dataset.l.split(",").map(Number)));$("lkt").textContent=t("lkpr",{d:fd(e.d,30)})});
- $("og").onclick=()=>go("guide");$("tp").onclick=()=>go("tips");$("ag").onclick=()=>begin("new");$("fx").onclick=()=>begin("fix");if($("pr"))$("pr").onclick=()=>print();
+ $("og").onclick=()=>go("guide");$("tp").onclick=()=>go("tips");if($("ag"))$("ag").onclick=()=>begin("new");$("fx").onclick=()=>begin("fix");if($("pr"))$("pr").onclick=()=>print();
  $("tl").onclick=async()=>{const s=t("tellt",{x}),u=location.protocol=="https:"&&!DEMO?location.href.split("#")[0]:"";try{if(navigator.share&&!DEMO){await navigator.share({text:s,url:u||undefined});return}}catch(er){if(er.name=="AbortError")return}copy(s+(u?" "+u:""))};
- const code=()=>{const {base,prev,last,prom,promOld,share}=S;return btoa(unescape(encodeURIComponent(JSON.stringify({base,prev,last,prom,promOld,share}))))};
- $("bcode").value=code();$("bcp").onclick=()=>{$("bcode").select();copy($("bcode").value=code())};
- $("brs").onclick=()=>{try{const o=clean(JSON.parse(decodeURIComponent(escape(atob($("bcode").value.trim())))));if(!o.last)throw 0;S={...S,...o,lang:S.lang,view:"res"};pn=0;go("res");say(t("restd"))}catch(er){say(t("bad"))}};
- let arm=0;$("bwp").onclick=()=>{if(!arm){arm=1;$("bwp").textContent=t("wipe2");setTimeout(()=>{arm=0;if($("bwp"))$("bwp").textContent=t("wipe")},5000)}else{S={...S,base:null,prev:null,last:null,draft:null,prom:null,promOld:null,share:null,step:0};go("home")}};
+ bindBack();$("swa").href="https://wa.me/?text="+encodeURIComponent(saveText());$("swa").onclick=saved;$("scp").onclick=()=>{copy(saveLink());saved()};$("sfl").onclick=saveFile;
+ let arm=0;$("bwp").onclick=()=>{if(!arm){arm=1;$("bwp").textContent=t("wipe2");setTimeout(()=>{arm=0;if($("bwp"))$("bwp").textContent=t("wipe")},5000)}else{S={...S,svd:null,base:null,hist:[],prev:null,last:null,draft:null,prom:null,promOld:null,share:null,step:0};go("home")}};
  board()}
 let fit=null;addEventListener("resize",()=>{if(S.view=="res"&&fit)fit()});addEventListener("keydown",e=>{if(S.view!="res"||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")$("nv").click();if(e.key=="ArrowLeft")$("pv").click()});
 async function copy(s){try{await navigator.clipboard.writeText(s);say(t("copied"))}catch(e){const a=document.createElement("textarea");a.value=s;a.style.position="fixed";a.style.opacity=0;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();say(t(ok?"copied":"nocopy"))}}
@@ -685,8 +744,8 @@ async function board(){if(!LIVE&&!DEMO)return;const my=++seq,on=S.share&&S.share
  let d;try{d=await fetchTop()}catch(e){d=null}
  if(my!=seq)return;sl().forEach(q=>{const k=q.dataset.top;q.innerHTML=d?`${sm}<p class="small">${t(k+"p")}</p>${topT(d[k],k=="low"?"lpcd":"sav",k=="low"?"empty":"impe")}${d.count&&k=="low"?`<p class="small">${t("count",{x:f0(d.count)})}</p>`:""}`:`<p>${t("off")}</p><button type="button" class="btn alt rt">${t("retry")}</button>`});app.querySelectorAll(".rt").forEach(q=>q.onclick=board)}
 
-draw();push();loadPlaces();
-window.__neer={calc,check,rowOf,saving,PROM,get S(){return S},go};
+draw();fromLink();push();loadPlaces();
+window.__neer={pack,unpack,calc,check,rowOf,saving,PROM,get S(){return S},go};
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")&&!DEMO)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>

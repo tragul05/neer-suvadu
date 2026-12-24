@@ -745,6 +745,8 @@ async function board(){if(!LIVE&&!DEMO)return;const my=++seq,on=S.share&&S.share
  let d;try{d=await fetchTop()}catch(e){d=null}
  if(my!=seq)return;sl().forEach(q=>{const k=q.dataset.top;q.innerHTML=d?`${sm}<p class="small">${t(k+"p")}</p>${topT(d[k],k=="low"?"lpcd":"sav",k=="low"?"empty":"impe")}${d.count&&k=="low"?`<p class="small">${t("count",{x:f0(d.count)})}</p>`:""}`:`<p>${t("off")}</p><button type="button" class="btn alt rt">${t("retry")}</button>`});app.querySelectorAll(".rt").forEach(q=>q.onclick=board)}
 
+/* a new visit starts at the home page; only a refresh or the back button returns to the same screen */
+{const n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!n||n.type=="navigate"){S.view="home";S.md=null}}
 draw();fromLink();push();loadPlaces();
 window.__neer={pack,unpack,calc,check,rowOf,saving,PROM,get S(){return S},go};
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")&&!DEMO)navigator.serviceWorker.register("sw.js").catch(()=>{});
